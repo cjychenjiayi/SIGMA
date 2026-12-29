@@ -1,0 +1,11 @@
+_BASE_: "UnSniffer.yaml"
+# Four GPUs, four images per GPU. Preserve the original 252000-image budget.
+SOLVER:
+  IMS_PER_BATCH: 16
+  BASE_LR: 0.022857142857142857
+  MAX_ITER: 15750
+  STEPS: (10500, 14000)
+  WARMUP_ITERS: 88
+  CHECKPOINT_PERIOD: 1750
+VOS:
+  STARTING_ITER: 10500

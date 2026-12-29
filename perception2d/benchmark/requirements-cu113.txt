@@ -1,0 +1,30 @@
+# Linux x86_64, Python 3.9. Official wheels must match PyTorch and CUDA.
+--find-links https://download.pytorch.org/whl/cu113/torch_stable.html
+--find-links https://dl.fbaipublicfiles.com/detectron2/wheels/cu113/torch1.10/index.html
+torch==1.10.0+cu113
+torchvision==0.11.1+cu113
+detectron2==0.6+cu113
+# Preserve NumPy aliases, Pillow constants, and skimage's multichannel API.
+numpy==1.23.5
+Pillow==9.5.0
+scipy==1.10.1
+scikit-image==0.19.3
+scikit-learn==1.2.2
+opencv-python==4.8.1.78
+matplotlib==3.7.5
+PyYAML==5.4.1
+Wand==0.6.13
+ujson==5.10.0
+ipdb==0.13.13
+gdown==5.2.0
+pascal-voc-tools==0.1.29
+pycocotools==2.0.7
+fvcore==0.1.5.post20221221
+iopath==0.1.9
+hydra-core==1.1.2
+omegaconf==2.1.2
+black==21.4b2
+click==8.0.4
+tensorboard==2.11.2
+protobuf==3.20.3
+setuptools==59.5.0

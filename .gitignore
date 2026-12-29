@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.pth
+*.ckpt
+*.egg-info/
+.venv/
+perception2d/benchmark/COCO/
+perception2d/benchmark/VOC/
+perception2d/benchmark/detection/data/
+perception2d/outputs/
+perception2d/carla/captures/
+perception2d/carla/data_preprocess/result*
