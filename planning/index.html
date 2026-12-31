@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGMA · Not All Uncertainty Matters</title>
+<meta name="description" content="Fast–slow collaborative driving in CARLA. Compare cloud allocation decisions and explore three driving demonstrations.">
+<meta property="og:image" content="https://cjychenjiayi.github.io/SIGMA/media/Overview.jpg">
+<style>
+*{box-sizing:border-box}
+:root{--dark:#102c3b;--green:#007464;--line:#d4dfde;--muted:#49616b}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--dark);background:#fcfdfb}
+main,header,footer{width:min(1210px,91%);margin:auto}
+header,nav,footer,.links,.bar{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{height:78px;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+nav a{font-size:14px;color:var(--dark)}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:2px;color:var(--dark)}
+.hero,.lab{display:grid;grid-template-columns:41fr 59fr;gap:5%;align-items:center;padding:64px 0}
+small,.kicker{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.02}
+h1{font-size:clamp(44px,5.2vw,76px);margin:18px 0}
+h1 em{color:var(--green)}
+h2{font-size:clamp(32px,3.5vw,50px);margin:12px 0 20px}
+h3{font-size:20px}
+p,figcaption{color:var(--muted)}
+.subtitle{font-size:19px;line-height:1.38}
+.authors{font-size:15px;margin:20px 0 26px}
+.links{justify-content:start;gap:10px;flex-wrap:wrap}
+.links a,button{border:1px solid var(--line);padding:10px 17px;border-radius:7px;color:var(--dark);font-size:14px;background:white;cursor:pointer}
+.links a:first-child,button:hover{background:var(--green);color:white;border-color:var(--green)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0e293b;border-radius:10px}
+.hero video{box-shadow:0 14px 38px #102c3b19;border:1px solid var(--line)}
+figcaption{font-size:14px;margin-top:14px}
+strong{color:var(--dark)}
+.bar{font-size:13px;margin-top:10px}
+section{border-bottom:1px solid var(--line)}
+.lab{align-items:start;grid-template-columns:34fr 66fr}
+.choices{margin-top:24px}
+.choices button{font:inherit;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px;text-align:left;background:none;color:var(--dark)}
+.choices button[aria-pressed=true]{background:#e1f2ed;box-shadow:inset 4px 0 var(--green)}
+.choices button:hover{background:#eef5f3}
+.choices span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.method{padding:55px 0;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.method img{width:100%}
+.method p{margin-bottom:16px}
+details{margin:36px 0}
+summary{cursor:pointer;font-size:20px;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f2;padding:20px;font-size:14px}
+footer{padding:25px 0;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:850px){.hero,.lab,.method{grid-template-columns:1fr;gap:28px;padding:36px 0}h1{font-size:clamp(42px,9vw,68px)}header{height:65px}nav{gap:12px}nav a{font-size:13px}.logo{font-size:18px;gap:5px}.logo svg{width:24px}.bar{flex-wrap:wrap;gap:6px}.choices button{padding:10px}.authors{margin:14px 0}.subtitle{font-size:17px}}
+@media(max-width:470px){nav a:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="#007464" stroke-width="5" d="M32 4H6l13 14L6 32h26"/><circle cx="29" cy="18" r="4" fill="#ca632f"/></svg>SIGMA</a>
+<nav><a href="#demos">Demos</a><a href="#method">Method</a><a href="#citation">Citation</a><a href="https://github.com/cjychenjiayi/SIGMA">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero">
+<div><small>Collaborative driving · CARLA</small>
+<h1>Not All Uncertainty <em>Matters</em></h1>
+<p class="subtitle">Simulation-in-the-Loop Fast-Slow Reasoning for Decision-Critical Autonomous Driving System</p>
+<p class="authors">Jiayi Chen, Shuai Wang, Guangxu Zhu, Derrick Wing Kwan Ng, Chengzhong Xu, and Kaibin Huang</p>
+<div class="links"><a href="https://arxiv.org/abs/2610.09520">Paper ↗</a><a href="https://github.com/cjychenjiayi/SIGMA">Code ↗</a><a href="#demos">Watch demos ↓</a></div></div>
+<figure><video id="overview" aria-label="OCP and SIGMA side by side" poster="media/Overview.jpg" controls playsinline preload="none" src="media/SIGMA-Overview.mp4"></video>
+<figcaption><strong>Four vehicles share two cloud slots. Which vehicle benefits most from the second slot?</strong> Both methods serve Town03. OCP chooses Town04-1 next. SIGMA chooses Town06, where assistance avoids a detour.</figcaption>
+<div class="bar"><span>Driving at 2× · Results from 10 paired trials</span><a href="media/SIGMA.mp4">Full comparison at 1× ↗</a></div></figure>
+</section>
+<section id="demos" class="lab">
+<div><small>Driving demonstrations</small><h2>Fast and slow reasoning</h2><p>Local control continues while the cloud evaluates the request. Follow the vehicle above and the decision process below.</p>
+<div class="choices">
+<button aria-pressed="true" data-file="Town06"><b>01　Town06</b><span>Static obstacles on the highway</span></button>
+<button aria-pressed="false" data-file="Town03"><b>02　Town03</b><span>A right turn with a moving truck</span></button>
+<button aria-pressed="false" data-file="SIGMA-Fast-Slow"><b>03　Four vehicles</b><span>Two cloud slots across four routes</span></button>
+</div></div>
+<figure><video id="player" aria-label="Town06" controls playsinline preload="none" src="media/Town06.mp4" poster="media/Town06.jpg"></video>
+<figcaption id="note" aria-live="polite">Watch the two cloud updates as the vehicle approaches successive obstacle groups. The overlay shows local detection, lane masks and the selected maneuver.</figcaption>
+<div class="bar"><small>1× simulation time</small><a id="download" download href="media/Town06.mp4">Download MP4 ↓</a></div></figure>
+</section>
+<section class="method" id="method"><div><small>Method</small><h2>What changes the plan?</h2><p>A low-confidence detection can be harmless if the object is outside the driving corridor. SIGMA samples plausible obstacle boxes and replans to estimate how much cloud assistance could reduce tracking cost.</p><p>When requests compete, the cloud compares these relative gains. The four-vehicle experiment applies each allocation to paired local and assisted CARLA drives recorded separately with ROS and RDA.</p>
+<a href="https://github.com/cjychenjiayi/SIGMA/tree/main/carla_env">Reproduce the experiments ↗</a></div>
+<a href="media/SIGMA-overview.png"><img loading="lazy" src="media/SIGMA-overview.png" alt="SIGMA system architecture showing onboard and cloud planning"></a></section>
+<details id="citation" open><summary>Citation</summary><pre id="bib">@article{chen2026sigma,
+  title   = {Not All Uncertainty Matters: Simulation-in-the-Loop Fast-Slow Reasoning for Decision-Critical Autonomous Driving System},
+  author  = {Chen, Jiayi and Wang, Shuai and Zhu, Guangxu and Ng, Derrick Wing Kwan and Xu, Chengzhong and Huang, Kaibin},
+  journal = {arXiv preprint arXiv:2610.09520},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.09520}
+}</pre><button id="copy">Copy BibTeX</button></details>
+</main>
+<footer><a href="https://github.com/cjychenjiayi/SIGMA/blob/main/carla_env/videos.sh">Video generation scripts ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const player=document.querySelector('#player'),mainVideo=document.querySelector('#overview');
+const notes=[document.querySelector('#note').textContent,
+'The vehicle approaches the turn while cloud inference runs. The lane mask and decision tree show how the turn is selected.',
+'Four separately recorded drives are aligned at route start. The lower panel shows service events for the vehicles selected by SIGMA.'];
+const buttons=document.querySelectorAll('.choices button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));
+ const file='media/'+b.dataset.file;
+ player.poster=file+'.jpg';player.src=file+'.mp4';player.setAttribute('aria-label',b.innerText);
+ document.querySelector('#note').textContent=notes[i];document.querySelector('#download').href=player.src;
+ player.play().catch(()=>{});
+});
+player.onplay=()=>mainVideo.pause();mainVideo.onplay=()=>player.pause();
+document.querySelector('#copy').onclick=async function(){
+ await navigator.clipboard.writeText(document.querySelector('#bib').textContent);this.textContent='Copied';
+};
+</script>
+</body></html>

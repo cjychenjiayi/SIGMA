@@ -4,7 +4,7 @@
 
 Jiayi Chen, Shuai Wang, Guangxu Zhu, Derrick Wing Kwan Ng, Chengzhong Xu, and Kaibin Huang
 
-[Paper](https://arxiv.org/abs/2610.09520) · [▶ SIGMA video](#sigma-video) · [2D checkpoints](https://github.com/cjychenjiayi/SIGMA/releases/download/v1.0.0/SIGMA-weights.zip) · [3D checkpoint](https://github.com/cjychenjiayi/3D_Bbox_uncertainty/releases/download/bbox_uncertain_checkpoint/checkpoint_epoch_80.pth) · [BibTeX](references.bib)
+[Project page](https://cjychenjiayi.github.io/SIGMA/) · [Paper](https://arxiv.org/abs/2610.09520) · [▶ SIGMA video](#sigma-video) · [2D checkpoints](https://github.com/cjychenjiayi/SIGMA/releases/download/v1.0.0/SIGMA-weights.zip) · [3D checkpoint](https://github.com/cjychenjiayi/3D_Bbox_uncertainty/releases/download/bbox_uncertain_checkpoint/checkpoint_epoch_80.pth) · [BibTeX](references.bib)
 
 An unfamiliar object beside the road may have little effect on the vehicle's path. A small error in the position of a barrier can force a detour. SIGMA simulates how the plan changes under plausible perception errors and uses the expected reduction in planning cost to prioritize requests for cloud assistance.
 
@@ -12,13 +12,19 @@ An unfamiliar object beside the road may have little effect on the vehicle's pat
 
 ## SIGMA video
 
-[![Watch the four-vehicle CARLA demonstration comparing OCP and SIGMA](planning/media/Drive-Light.png)](planning/media/SIGMA.mp4)
+[![OCP and SIGMA on four routes](planning/media/Overview.jpg)](https://cjychenjiayi.github.io/SIGMA/)
 
-**[▶ Watch the SIGMA demo (96 s)](planning/media/SIGMA.mp4)** · [Download MP4](https://raw.githubusercontent.com/cjychenjiayi/SIGMA/main/planning/media/SIGMA.mp4)
+**[Watch the comparison](https://cjychenjiayi.github.io/SIGMA/)** · [Overview MP4](planning/media/SIGMA-Overview.mp4) · [Full comparison at 1×](planning/media/SIGMA.mp4)
 
-[Fast and slow planning in four vehicles](planning/media/SIGMA-Fast-Slow.mp4) · [Generate both videos](carla_env/fleet/#video-inputs-and-timing)
+Four vehicles share two cloud slots. Both policies serve Town03. OCP selects Town04-1 next, while SIGMA serves Town06 to avoid a detour.
 
-Four vehicles share two cloud service slots. Watch how OCP and SIGMA allocate the second slot and how that decision changes the route in Town06.
+| Fast and slow reasoning at 1× | Video |
+| --- | --- |
+| Static obstacles on a highway | [Town06](planning/media/Town06.mp4) |
+| Turning with a moving Cybertruck | [Town03](planning/media/Town03.mp4) |
+| Two slots for four vehicles | [Four vehicles](planning/media/SIGMA-Fast-Slow.mp4) |
+
+[Generate all videos](carla_env/#generate-the-project-videos) · [English rendering script](carla_env/videos.sh)
 
 ## Code and demos
 

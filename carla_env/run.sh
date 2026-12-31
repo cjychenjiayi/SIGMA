@@ -71,8 +71,8 @@ print(c.load_world(sys.argv[1]).get_map().name)' "$town"
     # Start driving only after model warmup. Later requests run asynchronously.
     until [[ -e $dir/service/ready && -e $dir/planner_ready && -e $dir/$io/ready ]]; do
         kill -0 "$worker" || exit 1
-        if ((SECONDS > 180)); then
-            echo "Warmup timeout"; exit 1
+        if ((SECONDS > ${SIGMA_WARMUP_SECONDS:-360})); then
+            echo "Warmup timeout. See $dir/logs/{vision,cloud,host}"; exit 1
         fi
         sleep 1
     done

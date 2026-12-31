@@ -39,7 +39,7 @@ A schedule selects between paired local and assisted CARLA runs. These were reco
 
 ## Collect new drives separately
 
-Follow the [single-vehicle setup](../README.md) first, including Docker, the ROS bridge, RDA, the GPU environment and checkpoints. Use a new output directory. The live mode keeps the allocation inputs fixed while collecting new local and assisted branches. Simulation timing can vary.
+Follow the [single-vehicle setup](../README.md) first, including Docker, the ROS bridge, RDA, the GPU environment and checkpoints. Activate the CPU environment, install the fleet requirements above and check that `patch` and `flock` are on your PATH. Run from the repository root with a new output directory. The live mode keeps the allocation inputs fixed while collecting new local and assisted branches. Simulation timing can vary.
 
 ```bash
 export FLEET_OUT="$HOME/sigma-fleet-live"
@@ -47,7 +47,22 @@ bash carla_env/fleet/run.sh prepare
 bash carla_env/fleet/run.sh live
 ```
 
-Preparation stages the fleet changes in the output directory. Live mode starts the simulators sequentially, records 70 drives and writes tables for those drives. It skips completed branches on restart. Inspect any incomplete branch before retrying. Keep this directory separate from the archived-data outputs.
+Preparation stages the fleet changes in the output directory. Live mode starts the simulators sequentially, records 70 drives and writes tables for those drives. The first step is optional. It applies the fleet patch to a private copy, leaving both single-vehicle scenarios unchanged.
+
+**Restart.** With the same environment and `FLEET_OUT`, run `live` again to skip completed drives. A collision, missed endpoint, missing log or unexpected service state stops collection. Inspect the logs, then use `bash carla_env/fleet/run.sh resume` to move the affected branch to `$FLEET_OUT/attempts/<trial>/` and retry it. Retain these attempts when reporting failures. Travel metrics describe completed, collision-free drives. A source or configuration mismatch requires a fresh output directory. Unset `FLEET_OUT` before running the archived comparison.
+
+### Controller settings
+
+All policies use the same recorded branch for a given trial, route and service decision. These are controller targets in m/s. The trajectory metrics use measured odometry. All four controllers use a 0.25 s prediction step.
+
+| Route | Horizon (steps) | ws / wu | Reference speed |
+| --- | ---: | --- | --- |
+| Town03 | 10 | 0.05 / 0.2 | 3.0 |
+| Town06 | 18 | 0.2 / 0.2 | Initially 4.2, then service-dependent |
+| Town04-1 | 18 | 0.2 / 1.4 | 4.5 |
+| Town04-2 | 18 | 0.2 / 0.2 | 4.5 |
+
+In [Town06](live/fleet.patch), accepting the first update sets the target to 4.7. Without it, the controller sets 3.5 when 155 < x < 190 m and retains that target until another change. Travel time therefore includes the speed response as well as the detour. Check `logs/control` for the transitions. [Town04-1](live/Town04/drive.sh) overrides the YAML value of wu at launch.
 
 ## Video inputs and timing
 

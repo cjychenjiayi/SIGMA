@@ -37,6 +37,17 @@ Local RDA control continues at 10 Hz while the host estimates gain. The planner 
 
 To change controller parameters, edit the corresponding town's `config.yaml`. The RDA sample time sets the prediction step. The ROS control loop publishes commands every 0.1 s.
 
+After setup, choose the experiment below. Run these commands inside `carla_env` with the CPU environment active.
+
+| Experiment | Command | Output |
+| --- | --- | --- |
+| Static · Town06 | `bash run.sh 06` | Online drive past two obstacle groups |
+| Dynamic · Town03 | `bash run.sh 03` | Online turn with a moving Cybertruck |
+| Four vehicles · archived | `bash fleet/run.sh all` | Recomputed gains, tables and videos from stored observations and tracks |
+| Four vehicles · live | `FLEET_OUT="$HOME/sigma-fleet-live" bash fleet/run.sh live` | New ROS + RDA drives and tables with fixed scheduling inputs |
+
+For either fleet command, install `python -m pip install -r fleet/requirements.txt` in the CPU environment. See [fleet setup and recovery](fleet/README.md#collect-new-drives-separately) before a live run.
+
 ## 1. Build the bridge and RDA images
 
 Start in the extracted directory on Linux x86-64 with Docker, NVIDIA Container Toolkit, Git, g++, curl, unzip and DejaVu Sans. Check GPU access before launching the simulator.
@@ -99,6 +110,23 @@ Each invocation creates a timestamped directory under ../results. Override OUTPU
 - planning/turn.npz holds the turn reference, recorded motion template and vehicle geometry. planning/errors.npy contains 2,568 KITTI residuals. Each row stores range, x/y and length/width errors in metres, and yaw error in radians. These are fixed inputs. The detections, segmentation, sampled plans and controller responses are recomputed during the drive. Cameras and obstacle geometry are associated using simulator projections.
 - The two scenarios share a solver. Town03 retains the original location-dependent lower speed bound. Town06 keeps the current path index on a lane change and uses a 0.5 m/s lower bound.
 
+On a slow disk, set `export SIGMA_WARMUP_SECONDS=600` before launch. The default startup timeout is 360 seconds. Driving starts after the models are ready. The timeout does not change scheduling deadlines or simulation time.
+
 ## RDA sources
 
 The local controller adapts [RDA-planner](https://github.com/hanruihua/RDA-planner) and [rda_ros](https://github.com/hanruihua/rda_ros) by Han Ruihua. See the [solver license](ros/RDA_planner/LICENSE) and [upstream ROS license](ros/COPYING). The scenario adapters add CARLA obstacle messages, route updates and asynchronous service checks. The model weights and Town06 map assets are distributed separately.
+
+## Generate the project videos
+
+Complete the setup above and install `python -m pip install -r fleet/requirements.txt` in the active CPU environment. From `carla_env`, run one of these commands with a separate output directory for videos.
+
+```bash
+export FLEET_OUT="$HOME/sigma-videos"
+bash videos.sh                        # Start Town06 and Town03, then render all videos.
+# Or reuse a previous "bash run.sh both" recording, including decision-clock.json.
+bash videos.sh /path/to/recording
+```
+
+[The script](videos.sh) uses [film.py](video/film.py) for the online demos and [showcase.py](fleet/showcase.py) to split them on their simulation timestamps. Town06.mp4 and Town03.mp4 show independent online runs at 1×. New runs may differ in response timing.
+
+The four-vehicle videos use the [archived camera streams and tracks](fleet/README.md#video-inputs-and-timing). SIGMA-Overview.mp4 shows trial 02 at 2× between the observation panel and the ten-trial results. SIGMA.mp4 shows the full comparison at 1×. SIGMA-Fast-Slow.mp4 follows the first 20 seconds of the four aligned drives at 1×. All captions are in English.

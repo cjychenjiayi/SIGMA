@@ -29,7 +29,14 @@ docker run --rm --network "container:$s" -v "$PWD/env:/demo:ro" -v "$dir:/runtim
 twist="$BRIDGE_SRC/carla_twist_to_control/src/carla_twist_to_control/carla_twist_to_control.py"
 ros=$(docker run -d --network "container:$s" -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311 -e ROS_HOME=/runtime/logs -e SCENARIO_TOWN=Town04 -e LAYOUT="$2" -e BRANCH="$3" -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD/env:/demo:ro" -v "$dir:/runtime" -v "$dir/spawn.json:/demo/scenarios/Town04/spawn.json:ro" -v "$twist:/twist.py:ro" sigma-rda:clean bash -ec 'source install/setup.bash; exec roslaunch /demo/ros/scene.launch town:=Town04')
 if [[ -n $worker ]]; then
- until [[ -e $dir/ready ]]; do kill -0 "$worker" || exit 1; (( SECONDS < 240 )) || exit 1; sleep 1; done
+    until [[ -e $dir/ready ]]; do
+        kill -0 "$worker" || exit 1
+        if (( SECONDS > ${SIGMA_WARMUP_SECONDS:-360} )); then
+            echo "Warmup timeout. See $dir/logs/cloud" >&2
+            exit 1
+        fi
+        sleep 1
+    done
 fi
 docker exec "$ros" bash /demo/scenarios/Town04/drive.sh >"$dir/logs/control" 2>&1
 cat "$dir/summary.json"
