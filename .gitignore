@@ -10,3 +10,7 @@ perception2d/benchmark/detection/data/
 perception2d/outputs/
 perception2d/carla/captures/
 perception2d/carla/data_preprocess/result*
+
+/carla_env/planning/gap.so
+/carla_env/Town06-CARLA-*.tar.gz
+/results/

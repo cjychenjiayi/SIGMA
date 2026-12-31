@@ -1,0 +1,114 @@
+{
+    "obstacles": [
+        {
+            "location": {
+                "x": -16.0,
+                "y": -143.5,
+                "z": 0.05
+            },
+            "rotation": {
+                "yaw": 0,
+                "pitch": 0
+            },
+            "autopilot": false,
+            "blueprint":"static.prop.doghouse"
+        },
+        {
+            "location": {
+                "x": -30.3,
+                "y": -139.3,
+                "z": 1.5
+            },
+            "rotation": {
+                "yaw": 180.5,
+                "pitch":0,
+                "roll":0
+            },
+            "autopilot": true,
+            "blueprint":"vehicle.tesla.cybertruck"
+        },
+        {
+            "location": {
+                "x": -20,
+                "y": -135.2,
+                "z": 1.5
+            },
+            "rotation": {
+                "yaw": 183,
+                "pitch":0,
+                "roll":0
+            },
+            "autopilot": false,
+            "jump": true,
+            "blueprint":"vehicle.tesla.model3"
+        },
+        {
+            "location": {
+                "x": 0.1,
+                "y": -150.2,
+                "z": 1.5
+            },
+            "rotation": {
+                "yaw": 90,
+                "pitch":0,
+                "roll":0
+            },
+            "autopilot": false,
+            "jump": true,
+            "blueprint":"vehicle.tesla.model3"
+        },
+        {
+            "location": {
+                "x": 2.7,
+                "y": -157,
+                "z": 1.5
+            },
+            "rotation": {
+                "yaw": 270,
+                "pitch":0,
+                "roll":0
+            },
+            "autopilot": false,
+            "blueprint":"vehicle.mercedes.coupe"
+        }
+    ],
+    "roads": [
+
+        [
+            {
+                "x": -5,
+                "y": -146
+            },
+            {
+                "x": -5,
+                "y": -180
+            },
+            {
+                "x": -64,
+                "y": -180
+            },
+            {
+                "x": -64,
+                "y": -146
+            }
+        ],
+        [
+            {
+                "x": 1,
+                "y": -132
+            },
+            {
+                "x": 1,
+                "y": -180
+            },
+            {
+                "x": -1,
+                "y": -180
+            },
+            {
+                "x": -1,
+                "y": -132
+            }
+        ]
+    ]
+}

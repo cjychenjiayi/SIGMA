@@ -1,6 +1,6 @@
 # Planning in CARLA
 
-[Watch the four-vehicle comparison](media/SIGMA.mp4) · [Try the Town06 demo](forward_sim/)
+[Watch the four-vehicle comparison](media/SIGMA.mp4) · [Try the Town06 demo](forward_sim/) · [Run the closed-loop CARLA environment](../carla_env/)
 
 ![OCP and SIGMA trajectories in CARLA](media/Drive-Light.png)
 

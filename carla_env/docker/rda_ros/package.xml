@@ -1,0 +1,13 @@
+<package format="2">
+  <!-- Message definitions shared by the traffic publisher and the local controller. -->
+  <name>rda_ros</name>
+  <version>0.1.0</version>
+  <description>RDA obstacle messages for the SIGMA demo</description>
+  <maintainer email="han@todo.todo">han</maintainer>
+  <license>TODO</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+</package>
