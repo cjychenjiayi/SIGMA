@@ -8,81 +8,109 @@
 <meta property="og:image" content="https://cjychenjiayi.github.io/SIGMA/media/Overview.jpg">
 <style>
 *{box-sizing:border-box}
-:root{--dark:#102c3b;--green:#007464;--line:#d4dfde;--muted:#49616b}
-body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--dark);background:#fcfdfb}
-main,header,footer{width:min(1210px,91%);margin:auto}
-header,nav,footer,.links,.bar{display:flex;align-items:center;justify-content:space-between;gap:22px}
-header{height:78px;border-bottom:1px solid var(--line)}
-a{color:var(--green);text-decoration:none;font-weight:600}
+html{scroll-behavior:smooth}
+body{margin:0;background:white;color:#34363a;font:17px/1.6 Arial,Helvetica,sans-serif}
+main,footer{width:min(1040px,92%);margin:auto}
+a{color:#176eaf;text-decoration:none}
 a:hover{text-decoration:underline}
-nav a{font-size:14px;color:var(--dark)}
-.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:2px;color:var(--dark)}
-.hero,.lab{display:grid;grid-template-columns:41fr 59fr;gap:5%;align-items:center;padding:64px 0}
-small,.kicker{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
-h1,h2,h3,p,figure{margin:0}
-h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.02}
-h1{font-size:clamp(44px,5.2vw,76px);margin:18px 0}
-h1 em{color:var(--green)}
-h2{font-size:clamp(32px,3.5vw,50px);margin:12px 0 20px}
-h3{font-size:20px}
-p,figcaption{color:var(--muted)}
-.subtitle{font-size:19px;line-height:1.38}
-.authors{font-size:15px;margin:20px 0 26px}
-.links{justify-content:start;gap:10px;flex-wrap:wrap}
-.links a,button{border:1px solid var(--line);padding:10px 17px;border-radius:7px;color:var(--dark);font-size:14px;background:white;cursor:pointer}
-.links a:first-child,button:hover{background:var(--green);color:white;border-color:var(--green)}
-video{display:block;width:100%;aspect-ratio:16/9;background:#0e293b;border-radius:10px}
-.hero video{box-shadow:0 14px 38px #102c3b19;border:1px solid var(--line)}
-figcaption{font-size:14px;margin-top:14px}
-strong{color:var(--dark)}
-.bar{font-size:13px;margin-top:10px}
-section{border-bottom:1px solid var(--line)}
-.lab{align-items:start;grid-template-columns:34fr 66fr}
-.choices{margin-top:24px}
-.choices button{font:inherit;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px;text-align:left;background:none;color:var(--dark)}
-.choices button[aria-pressed=true]{background:#e1f2ed;box-shadow:inset 4px 0 var(--green)}
-.choices button:hover{background:#eef5f3}
-.choices span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
-.method{padding:55px 0;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
-.method img{width:100%}
-.method p{margin-bottom:16px}
-details{margin:36px 0}
-summary{cursor:pointer;font-size:20px;font-weight:650}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f2;padding:20px;font-size:14px}
-footer{padding:25px 0;border-top:1px solid var(--line);font-size:14px}
-@media(max-width:850px){.hero,.lab,.method{grid-template-columns:1fr;gap:28px;padding:36px 0}h1{font-size:clamp(42px,9vw,68px)}header{height:65px}nav{gap:12px}nav a{font-size:13px}.logo{font-size:18px;gap:5px}.logo svg{width:24px}.bar{flex-wrap:wrap;gap:6px}.choices button{padding:10px}.authors{margin:14px 0}.subtitle{font-size:17px}}
-@media(max-width:470px){nav a:nth-child(2){display:none}}
+header{text-align:center;padding:44px 0 28px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(35px,4.1vw,53px);line-height:1.12;letter-spacing:-.035em;font-weight:650;color:#252b31}
+h1 span{display:block;font-size:.69em;letter-spacing:-.024em;line-height:1.17;margin:10px auto 22px;font-weight:550;text-wrap:balance}
+.authors,.institutes{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+.authors{font-size:21px;font-weight:500;color:#156ead}
+.institutes{max-width:810px;font-size:16px;margin:6px auto 3px;color:#44494d}
+sup{font-size:.68em;line-height:0}
+header small{color:#636971;font-size:14px}
+.links,.choices,.bar,footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px}
+.links{margin:19px auto 0}
+.links a,button{display:inline-flex;align-items:center;gap:8px;border-radius:24px;padding:8px 17px;background:#343638;color:white;font:500 16px/1.4 Arial,sans-serif;cursor:pointer;border:0}
+.links svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.links a:hover,button:hover{background:#155f93;text-decoration:none}
+video{display:block;width:100%;aspect-ratio:16/9;background:#f1f5f7;border-radius:4px}
+figcaption,.prose{max-width:870px;margin:16px auto 0}
+figcaption{text-align:center;font-size:18px;line-height:1.5;text-wrap:pretty}
+.bar{margin-top:8px;color:#626b71;font-size:15px;gap:8px 18px}
+section{margin-bottom:52px}
+h2{font-size:32px;text-align:center;letter-spacing:-.025em;line-height:1.2;margin:0 0 18px}
+.prose{text-align:justify}
+.method img{display:block;width:100%;margin:26px auto 0}
+.choices{margin:22px auto;gap:12px}
+.choices button{color:#275475;background:#eef3f7}
+.choices button[aria-pressed=true]{background:#1769a2;color:white}
+.choices button:hover{box-shadow:inset 0 0 0 1px #1769a2}
+.results{overflow:auto}
+table{width:min(100%,860px);margin:auto;border-collapse:collapse;text-align:right;font-size:16px;white-space:nowrap}
+td,th{padding:9px 14px;border-bottom:1px solid #dee2e4}
+thead{border-top:2px solid #333;border-bottom:1px solid #777}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:2px solid #333;color:#105e94;background:#edf6fc;font-weight:600}
+details{margin:48px auto 24px;max-width:880px}
+summary{cursor:pointer;font-weight:bold;font-size:26px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;padding:20px;font-size:14px}
+footer{padding:23px 0 40px;font-size:15px;border-top:1px solid #ddd;gap:22px}
+@media(max-width:720px){header{padding:22px 0 20px}h1{font-size:33px}h1 span{font-size:22px}h1 br{display:none}.authors{font-size:16px;column-gap:11px;text-wrap:balance}.institutes{font-size:14px;column-gap:10px}.links,.choices{gap:6px}.links a,button{font-size:14px;padding:8px 12px}.links svg{display:none}.prose,figcaption{text-align:left;font-size:16px}.choices button{padding:8px 11px}h2{font-size:27px}section{margin-bottom:36px}td,th{padding:7px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#top"><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="#007464" stroke-width="5" d="M32 4H6l13 14L6 32h26"/><circle cx="29" cy="18" r="4" fill="#ca632f"/></svg>SIGMA</a>
-<nav><a href="#demos">Demos</a><a href="#method">Method</a><a href="#citation">Citation</a><a href="https://github.com/cjychenjiayi/SIGMA">GitHub ↗</a></nav></header>
-<main id="top">
-<section class="hero">
-<div><small>Collaborative driving · CARLA</small>
-<h1>Not All Uncertainty <em>Matters</em></h1>
-<p class="subtitle">Simulation-in-the-Loop Fast-Slow Reasoning for Decision-Critical Autonomous Driving System</p>
-<p class="authors">Jiayi Chen, Shuai Wang, Guangxu Zhu, Derrick Wing Kwan Ng, Chengzhong Xu, and Kaibin Huang</p>
-<div class="links"><a href="https://arxiv.org/abs/2610.09520">Paper ↗</a><a href="https://github.com/cjychenjiayi/SIGMA">Code ↗</a><a href="#demos">Watch demos ↓</a></div></div>
+<main>
+<header id="top">
+<h1>Not All Uncertainty Matters:<span>Simulation-in-the-Loop Fast-Slow Reasoning for<br> Decision-Critical Autonomous Driving System</span></h1>
+<div class="authors">
+<span>Jiayi Chen<sup>1</sup></span><span>Shuai Wang<sup>2,†</sup></span><span>Guangxu Zhu<sup>1,†</sup></span>
+<span>Derrick Wing Kwan Ng<sup>3</sup></span><span>Chengzhong Xu<sup>4</sup></span><span>Kaibin Huang<sup>5</sup></span>
+</div>
+<div class="institutes">
+<span><sup>1</sup> Shenzhen Research Institute of Big Data</span>
+<span><sup>2</sup> Shenzhen Institutes of Advanced Technology, CAS</span>
+<span><sup>3</sup> UNSW Sydney</span>
+<span><sup>4</sup> University of Macau</span>
+<span><sup>5</sup> The University of Hong Kong</span>
+</div>
+<small><sup>†</sup> Corresponding authors</small>
+<div class="links">
+<a href="https://arxiv.org/abs/2610.09520"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper</a>
+<a href="https://github.com/cjychenjiayi/SIGMA"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
+<a href="#demos"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="4"/><path d="M10 8l6 4-6 4z"/></svg>Videos</a>
+<a href="#citation"><svg viewBox="0 0 24 24"><path d="M9 2H6v8l-3 2 3 2v8h3M15 2h3v8l3 2-3 2v8h-3"/></svg>BibTeX</a>
+</div>
+</header>
+<section>
 <figure><video id="overview" aria-label="OCP and SIGMA side by side" poster="media/Overview.jpg" controls playsinline preload="none" src="media/SIGMA-Overview.mp4"></video>
-<figcaption><strong>Four vehicles share two cloud slots. Which vehicle benefits most from the second slot?</strong> Both methods serve Town03. OCP chooses Town04-1 next. SIGMA chooses Town06, where assistance avoids a detour.</figcaption>
-<div class="bar"><span>Driving at 2× · Results from 10 paired trials</span><a href="media/SIGMA.mp4">Full comparison at 1× ↗</a></div></figure>
+<figcaption><strong>Which vehicle should receive the second cloud slot?</strong> Both OCP and SIGMA serve Town03. OCP then selects Town04-1, where assistance changes the path only slightly. SIGMA selects Town06, where assistance avoids a detour.</figcaption>
+<div class="bar"><span>Driving footage at 2×</span><a href="media/SIGMA.mp4">Full comparison at 1×</a></div></figure>
 </section>
-<section id="demos" class="lab">
-<div><small>Driving demonstrations</small><h2>Fast and slow reasoning</h2><p>Local control continues while the cloud evaluates the request. Follow the vehicle above and the decision process below.</p>
+<section class="method">
+<h2>Abstract</h2>
+<p class="prose">A more accurate detection does not always lead to a better driving decision. When several vehicles request cloud assistance at once, how should the cloud decide which requests to serve? We present <strong>SIGMA</strong>, a fast–slow collaborative driving framework. The vehicle continues to plan and execute its motion locally while the cloud simulates how perception errors could change the plan. By sampling plausible obstacle geometries and replanning, SIGMA estimates the relative reduction in tracking cost for each vehicle. It uses this estimate to prioritize requests under resource and timing constraints. We evaluate the framework in CARLA with static obstacles, a moving truck at an intersection, and four vehicles competing for limited cloud service.</p>
+<a href="media/SIGMA-overview.png"><img loading="lazy" src="media/SIGMA-overview.png" alt="SIGMA system architecture"></a>
+</section>
+<section id="demos">
+<h2>Fast and Slow Reasoning in CARLA</h2>
+<p class="prose">The upper panel shows the local controller driving while the cloud processes a request. The lower panel shows the detected objects, lane masks and maneuver decision.</p>
 <div class="choices">
-<button aria-pressed="true" data-file="Town06"><b>01　Town06</b><span>Static obstacles on the highway</span></button>
-<button aria-pressed="false" data-file="Town03"><b>02　Town03</b><span>A right turn with a moving truck</span></button>
-<button aria-pressed="false" data-file="SIGMA-Fast-Slow"><b>03　Four vehicles</b><span>Two cloud slots across four routes</span></button>
-</div></div>
+<button aria-pressed="true" data-file="Town06">Town06 · Static</button>
+<button aria-pressed="false" data-file="Town03">Town03 · Dynamic</button>
+<button aria-pressed="false" data-file="SIGMA-Fast-Slow">Four vehicles</button>
+</div>
 <figure><video id="player" aria-label="Town06" controls playsinline preload="none" src="media/Town06.mp4" poster="media/Town06.jpg"></video>
-<figcaption id="note" aria-live="polite">Watch the two cloud updates as the vehicle approaches successive obstacle groups. The overlay shows local detection, lane masks and the selected maneuver.</figcaption>
-<div class="bar"><small>1× simulation time</small><a id="download" download href="media/Town06.mp4">Download MP4 ↓</a></div></figure>
+<figcaption id="note" aria-live="polite">The vehicle receives two cloud updates as it approaches successive groups of obstacles on the highway.</figcaption>
+<div class="bar"><span>1× simulation time</span><a id="download" download href="media/Town06.mp4">Download MP4</a></div></figure>
 </section>
-<section class="method" id="method"><div><small>Method</small><h2>What changes the plan?</h2><p>A low-confidence detection can be harmless if the object is outside the driving corridor. SIGMA samples plausible obstacle boxes and replans to estimate how much cloud assistance could reduce tracking cost.</p><p>When requests compete, the cloud compares these relative gains. The four-vehicle experiment applies each allocation to paired local and assisted CARLA drives recorded separately with ROS and RDA.</p>
-<a href="https://github.com/cjychenjiayi/SIGMA/tree/main/carla_env">Reproduce the experiments ↗</a></div>
-<a href="media/SIGMA-overview.png"><img loading="lazy" src="media/SIGMA-overview.png" alt="SIGMA system architecture showing onboard and cloud planning"></a></section>
-<details id="citation" open><summary>Citation</summary><pre id="bib">@article{chen2026sigma,
+<section><h2>Four-Vehicle Experiment</h2>
+<p class="prose">We compare allocation policies using two service slots and a 3.5 s evaluation window. Each policy selects from the same paired local and assisted drives, recorded separately with CARLA, ROS and RDA. We sum travel time and distance over four vehicles in each trial and average the totals over ten trials.</p>
+<div class="results"><table style="margin-top:22px"><thead><tr><th>Method</th><th>Total distance (m)</th><th>Total travel time (s)</th></tr></thead><tbody>
+<tr><td>Local only (RDA)</td><td>588.32</td><td>140.67</td></tr>
+<tr><td>EDF</td><td>586.27</td><td>137.58</td></tr>
+<tr><td>EARN</td><td>588.29</td><td>140.52</td></tr>
+<tr><td>ODCT + FIFO</td><td>586.89</td><td>137.39</td></tr>
+<tr><td>OCP</td><td>587.48</td><td>137.04</td></tr>
+<tr><td>OCP + FIFO</td><td>586.41</td><td>136.29</td></tr>
+<tr><td>SIGMA</td><td>585.49</td><td>134.25</td></tr>
+</tbody></table></div>
+<div class="bar"><a href="https://github.com/cjychenjiayi/SIGMA/tree/main/carla_env/fleet">Experiment setup and results</a></div>
+</section>
+<details id="citation" open><summary>BibTeX</summary><pre id="bib">@article{chen2026sigma,
   title   = {Not All Uncertainty Matters: Simulation-in-the-Loop Fast-Slow Reasoning for Decision-Critical Autonomous Driving System},
   author  = {Chen, Jiayi and Wang, Shuai and Zhu, Guangxu and Ng, Derrick Wing Kwan and Xu, Chengzhong and Huang, Kaibin},
   journal = {arXiv preprint arXiv:2610.09520},
