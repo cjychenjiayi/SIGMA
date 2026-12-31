@@ -16,7 +16,7 @@ from geometry import (
 from qp import QP, gap
 
 
-def plan(poly, car, *, ego, speed, steer):
+def plan(poly, car, *, ego, speed, steer, turn_distance=None):
     """Use the pose, speed and steering angle from the same observation as the boxes."""
     # Parameterize the turn with a slow approach. Both strategies use the
     # same speed envelope, road geometry and steering-rate constraints.
@@ -36,7 +36,9 @@ def plan(poly, car, *, ego, speed, steer):
     ds = v * dt
     s = np.r_[0, np.cumsum(ds)]
     N = len(ds)
-    h0 = -np.pi / 2 - np.clip((s - (ego[1] - 147.8)) / 7.2, 0, np.pi / 2)
+    if turn_distance is None:
+        turn_distance = ego[1] - 147.8
+    h0 = -np.pi / 2 - np.clip((s - turn_distance) / 7.2, 0, np.pi / 2)
     # Turn south to west; use the outgoing lane of the published route.
     tx = ego[0] + np.r_[0, np.cumsum(ds * np.cos(h0[:-1]))]
     ty = ego[1] + np.r_[0, np.cumsum(ds * np.sin(h0[:-1]))]

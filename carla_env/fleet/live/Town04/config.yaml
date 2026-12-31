@@ -1,0 +1,37 @@
+# Vehicle dimensions in metres. Limit pairs follow the RDA control order.
+car_info:
+  length: 4.69
+  width: 1.85
+  wheelbase: 2.87
+  cone_type: Rpositive
+  max_speed: [8, 0.5]
+  max_acce: [1, 0.15]
+
+# Horizon in prediction steps and model sample time in seconds.
+receding: 18
+iter_num: 4
+sample_time: 0.25
+process_num: 6
+iter_threshold: 0.2
+slack_gain: 12
+max_sd: 1.0
+min_sd: 0.1
+
+# State and control tracking weights.
+ws: 0.2
+wu: 0.2
+ro1: 200
+ro2: 0.5
+
+# Obstacle handling and route constraints.
+obstacle_order: true
+enable_reverse: false
+rda_obstacle: false
+min_turn_radius: 5.9
+goal_threshold: 0.1
+amcl_pose: false
+eps: 0.5
+min_samples: 5
+max_obstacle_num: 5
+static_ref_path: true
+ref_speed: 4.5

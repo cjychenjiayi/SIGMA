@@ -4,6 +4,8 @@ Run Town03 and Town06 from spawn to the route checkpoint. The same command recor
 
 The server uses the [CARLA 0.9.13 release](https://github.com/carla-simulator/carla/releases/tag/0.9.13). The bridge runs in a separate container. We use [CARLA ROS Bridge](https://github.com/carla-simulator/ros-bridge/tree/e9063d97ff5a724f76adbb1b852dc71da1dcfeec) and the project's ROS adaptation of [RDA, Han et al.](https://doi.org/10.1109/LRA.2023.3242138). The detector and SAM run on the host GPU. The host CPU evaluates 32 sampled plans while the ROS node continues controlling the ego vehicle.
 
+For the [four-vehicle experiment](fleet/README.md), run `bash fleet/run.sh tables` here to compare seven allocation policies on the recorded drives. The table calculation requires only Python, NumPy and pandas.
+
 ## Where to start
 
 If you have already cloned SIGMA, run `cd carla_env` from the repository root. Otherwise start here.

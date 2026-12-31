@@ -14,11 +14,15 @@ An unfamiliar object beside the road may have little effect on the vehicle's pat
 
 [![Watch the four-vehicle CARLA demonstration comparing OCP and SIGMA](planning/media/Drive-Light.png)](planning/media/SIGMA.mp4)
 
-**[▶ Watch the SIGMA demo (53 s)](planning/media/SIGMA.mp4)** · [Download MP4](https://raw.githubusercontent.com/cjychenjiayi/SIGMA/main/planning/media/SIGMA.mp4)
+**[▶ Watch the SIGMA demo (96 s)](planning/media/SIGMA.mp4)** · [Download MP4](https://raw.githubusercontent.com/cjychenjiayi/SIGMA/main/planning/media/SIGMA.mp4)
+
+[Fast and slow planning in four vehicles](planning/media/SIGMA-Fast-Slow.mp4) · [Generate both videos](carla_env/fleet/#video-inputs-and-timing)
 
 Four vehicles share two cloud service slots. Watch how OCP and SIGMA allocate the second slot and how that decision changes the route in Town06.
 
 ## Code and demos
+
+- **[Four-vehicle experiment](carla_env/fleet/)** — Recompute the planning gains and allocation tables from fixed observations and 70 recorded CARLA drives. Run `bash carla_env/fleet/run.sh all` after installing the [dependencies](carla_env/fleet/README.md).
 
 - **[2D perception](perception2d/)** — We extend [UnSniffer](https://github.com/Went-Liang/UnSniffer) with semantic uncertainty screening. Run the edge and cloud detectors on CARLA images or train on PASCAL VOC and evaluate on COCO-Mix.
 - **[3D perception](perception3d/)** — We build on [GLENet](https://github.com/Eaphan/GLENet) to estimate uncertainty in predicted 3D boxes. We previously released this module in our [standalone 3D repository](https://github.com/cjychenjiayi/3D_Bbox_uncertainty). We provide [KITTI validation predictions and calibration experiments](perception3d/analysis/) and [detector environments](perception3d/#detector-setup).

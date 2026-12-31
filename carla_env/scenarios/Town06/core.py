@@ -144,7 +144,9 @@ class rda_core:
         self.min_samples = rospy.get_param("min_samples", 3)  # for dbscan
         self.static_obstacle = rospy.get_param("static_obstacle", False)  # for scan to box
         self.calibrate = False  # for static_obstacle
-        self.ref_speed = rospy.get_param("ref_speed", 4.2)  # ref speed 4.8   UnSniffer 3     pcs 4
+        # The ROS bridge maps positive linear.x to throttle (linear.x / 10).
+        # This RDA target does not prescribe the measured CARLA speed.
+        self.ref_speed = rospy.get_param("ref_speed", 4.2)
         self.obs_detect_threshold = rospy.get_param("obs_detect_threshold", 10)  # ref speeds
 
         self.ref_path_list = None

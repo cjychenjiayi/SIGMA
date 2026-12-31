@@ -45,7 +45,9 @@ def window_scores(paths, ref, target_x):
     end = start + 35
     if end >= len(local):
         return [None] * len(paths), None
-    # The Town06 tracking cost uses a 6 m/s reference speed.
+    # Town06 odometry averaged 5.61 and 6.11 m/s over the 3.5 s approach
+    # near x=130 m in the local and assisted runs. Use 6 m/s as a cruise
+    # approximation, not a fixed conversion of the RDA target (4.2).
     scores = [
         float(tracking_cost(p[start : end + 1], ref, 6.0))
         if p is not None and len(p) > end
