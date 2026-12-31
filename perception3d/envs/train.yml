@@ -1,0 +1,31 @@
+# Training recipe checked with a single forward and backward pass.
+# Linux x86_64. Supply the CUDA 11.3 toolkit and host compiler separately.
+name: sigma-3d-train
+channels:
+  - conda-forge
+dependencies:
+  - python=3.8.20
+  - pip=24.3.1
+  - pip:
+      - setuptools==75.3.0
+      - wheel==0.45.1
+      - numpy==1.24.4
+      - --find-links https://download.pytorch.org/whl/torch_stable.html
+      - torch==1.10.2+cu113
+      - torchvision==0.11.3+cu113
+      - spconv-cu113==2.3.6
+      - cumm-cu113==0.4.11
+      - ninja==1.13.2
+      - scipy==1.10.1
+      - numba==0.58.1
+      - llvmlite==0.41.1
+      - scikit-image==0.21.0
+      - scikit-learn==1.3.2
+      - easydict==1.13
+      - PyYAML==6.0.3
+      - tensorboardX==2.6.2.2
+      - protobuf==5.29.6
+      - tqdm==4.67.3
+      - opencv-python-headless==4.8.1.78
+      - matplotlib==3.7.5
+      - tensorboard==2.14.0

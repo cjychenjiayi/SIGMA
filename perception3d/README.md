@@ -8,6 +8,8 @@ Our implementation builds on [GLENet](https://github.com/Eaphan/GLENet) and [Ope
 
 ## KITTI analysis
 
+[Download the epoch 80 validation predictions](analysis/kitti_val_epoch80.npz) for all 3,769 frames, including frames with no detections. The [analysis guide](analysis/#validation-predictions) describes the arrays and how to match them to your own KITTI annotations.
+
 Run the [calibration analysis](analysis/) on CPU with the included statistics. From the SIGMA root, run the following commands.
 
 ```sh
@@ -21,18 +23,23 @@ The analysis groups detections by predicted uncertainty, measures full-box cover
 
 ## Detector setup
 
-Run each command block below from `SIGMA/perception3d/`. Use the CUDA toolkit matching PyTorch and set `CUDA_HOME` to its installation directory. One compatible environment uses Python 3.8, PyTorch 1.10.2 and CUDA 11.3.
+Run the command blocks from `SIGMA/perception3d/`. Choose the [inference environment](envs/inference.yml) for evaluation and visualization or the [training environment](envs/train.yml) for optimization. The training recipe includes TensorBoard. Both target Linux x86-64 with Python 3.8, PyTorch 1.10.2 and CUDA 11.3.
+
+Install a CUDA 11.3 toolkit with development headers, a compatible C/C++ compiler and the system development headers including `crypt.h`. Set `CUDA_HOME` to the toolkit directory and put its `bin` on `PATH`. The distributed training launcher also uses `nc` to check ports.
 
 ```sh
-conda create -n sigma-3d python=3.8 -y
-conda activate sigma-3d
-python -m pip install torch==1.10.2+cu113 torchvision==0.11.3+cu113 \
-  -f https://download.pytorch.org/whl/torch_stable.html
-python -m pip install -r requirements.txt spconv-cu113
-python setup.py develop
+# Set task=train for training.
+task=inference
+conda env create -f "envs/$task.yml"
+conda activate "sigma-3d-$task"
+# Compile SharedArray against the NumPy headers in this environment.
+python -m pip install --no-build-isolation SharedArray==3.2.4
+python setup.py build_ext --inplace
 ```
 
-Download the [KITTI object detection data](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d). The object directory should contain `training/` and `testing/` with calibration, left camera images and Velodyne scans, plus `training/label_2/`. The training configuration uses [road planes](https://drive.google.com/file/d/1d5mq0RXRnvHPVeKx6Q612z0YRO1t2wAp/view?usp=sharing) under `training/planes/`.
+We checked the released weights on eight KITTI validation frames and verified one training batch through backpropagation with the public configuration. The training recipe describes this check. The original two-GPU run used a total batch size of four for 80 epochs.
+
+Download the [KITTI object detection data](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d). The object directory should contain `training/` and `testing/` with calibration, left camera images and Velodyne scans, plus `training/label_2/`. The training configuration uses [road planes](https://drive.google.com/file/d/1d5mq0RXRnvHPVeKx6Q612z0YRO1t2wAp/view?usp=sharing) under `training/planes/`. Extract the archive so that `training/planes/000000.txt` exists before training. Inference does not require these files.
 
 ```sh
 bash tools/scripts/setup_kitti_symlinks.sh /path/to/KITTI/object
@@ -48,6 +55,7 @@ Our [epoch 80 checkpoint](https://github.com/cjychenjiayi/3D_Bbox_uncertainty/re
 mkdir -p checkpoints/gaussian
 wget -O checkpoints/gaussian/checkpoint_epoch_80.pth \
   https://github.com/cjychenjiayi/3D_Bbox_uncertainty/releases/download/bbox_uncertain_checkpoint/checkpoint_epoch_80.pth
+echo "bdb2d2335e278dc7a4ee4c0abd2fe2ad596d36c3e430f8efcb45645c7c846a63  checkpoints/gaussian/checkpoint_epoch_80.pth" | sha256sum -c -
 cd tools
 python test_gaussian.py --cfg_file cfgs/kitti_models/GLENet_VR_gaussian.yaml \
   --batch_size 4 --ckpt ../checkpoints/gaussian/checkpoint_epoch_80.pth --save_to_file

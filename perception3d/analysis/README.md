@@ -35,13 +35,31 @@ Here `padding` is the extra distance per side in the predicted box's own axes. T
 
 The holdout covers 2,315 of 2,568 matches (90.15%) overall. Coverage varies by distance. Below 5 m the fitted margin is about 0.256 m at the first bin center, compared with the raw 0.449 m quantile. The holdout covers 31 of 41 such cars. The five-fold diagnostic evaluates each car once and covers 160 of 232 below 5 m. These checks reuse KITTI validation frames and do not establish performance in a new driving domain.
 
+## Validation predictions
+
+[kitti_val_epoch80.npz](kitti_val_epoch80.npz) contains predictions from the [released detector](https://github.com/cjychenjiayi/3D_Bbox_uncertainty/releases/tag/bbox_uncertain_checkpoint) in [validation split](../data/kitti/ImageSets/val.txt) order. It contains 14,619 detections across 3,769 frames. Equal consecutive offsets preserve the 440 frames with no detections.
+
+```python
+import numpy as np
+
+with np.load("kitti_val_epoch80.npz", allow_pickle=False) as data:
+    i = 5  # KITTI frame 000008
+    start, end = data["offsets"][i:i + 2]
+    print(data["frame_id"][i], data["boxes_3d"][start:end])
+    print(data["uncertainty_xyz"][start:end])
+```
+
+The detection arrays share the same row indices. Each `boxes_3d` row holds the LiDAR center (x, y, z), dimensions (dx, dy, dz) in metres and yaw in radians. `scores` holds detection confidence and `labels` uses 1 for Car. `uncertainty_xyz` holds the three normalized positional standard deviations before conversion to metres. No KITTI images, scans or ground-truth boxes are included.
+
+When comparing a new run with the archive, match detections by position within each frame. Small differences in scores can change the order of nearby entries.
+
 ## Regenerate the statistics
 
-Use a single GPU for the [Gaussian export](../tools/test_gaussian.py). Supply trusted pickle files from your own evaluation. The car-only configuration uses class ID 1. The exporter provides x, y and z uncertainty. As in the original analysis, x and y are scaled by the predicted BEV diagonal and z by the predicted height.
+Use the included predictions and the trusted validation metadata generated from your own KITTI installation. To evaluate your own detector, replace the NPZ argument with your local [Gaussian export](../tools/test_gaussian.py) pickle. As in the original analysis, x and y are scaled by the predicted BEV diagonal and z by the predicted height.
 
 ```sh
 python -m pip install opencv-python-headless
-python extract.py /path/to/result_with_uncertainty_epoch_80.pkl /path/to/kitti_infos_val.pkl new.npz
+python extract.py kitti_val_epoch80.npz ../data/kitti/kitti_infos_val.pkl new.npz
 python analyze.py --data new.npz
 ```
 

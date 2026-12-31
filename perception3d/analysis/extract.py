@@ -1,4 +1,4 @@
-"""Extract frame-wise scalar statistics from trusted KITTI evaluation files."""
+"""Extract frame-wise scalar statistics from KITTI predictions and validation metadata."""
 import argparse
 import pickle
 from pathlib import Path
@@ -37,6 +37,21 @@ def side_margin(a, b):
     return max(0, (abs(local) - a[3:5] / 2).max())
 
 
+def load_predictions(path):
+    """Read the public numeric archive or a trusted local detector export."""
+    if path.suffix != '.npz':
+        with path.open('rb') as f:
+            return pickle.load(f)
+    with np.load(path, allow_pickle=False) as data:
+        frames, offsets = data['frame_id'], data['offsets']
+        fields = {k: data[k] for k in ('boxes_3d', 'labels', 'scores', 'uncertainty_xyz')}
+    # Equal consecutive offsets retain frames with no detections.
+    return [
+        dict(frame_id=frame, **{k: v[start:end] for k, v in fields.items()})
+        for frame, start, end in zip(frames, offsets, offsets[1:])
+    ]
+
+
 def matches(predictions, infos, trend):
     gt = {int(r['point_cloud']['lidar_idx']): r['annos'] for r in infos}
     seen = set()
@@ -72,8 +87,8 @@ if __name__ == '__main__':
     p.add_argument('output', type=Path)
     args = p.parse_args()
     trend = []
-    with args.predictions.open('rb') as f, args.infos.open('rb') as g:
-        rows = list(matches(pickle.load(f), pickle.load(g), trend))
+    with args.infos.open('rb') as g:
+        rows = list(matches(load_predictions(args.predictions), pickle.load(g), trend))
     if not rows:
         raise ValueError('No matched KITTI cars')
     frame, sx, sy, radius, distance, padding, overlap, sz = np.array(rows).T

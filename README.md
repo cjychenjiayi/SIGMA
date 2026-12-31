@@ -21,7 +21,7 @@ Four vehicles share two cloud service slots. Watch how OCP and SIGMA allocate th
 ## Code and demos
 
 - **[2D perception](perception2d/)** — We extend [UnSniffer](https://github.com/Went-Liang/UnSniffer) with semantic uncertainty screening. Run the edge and cloud detectors on CARLA images or train on PASCAL VOC and evaluate on COCO-Mix.
-- **[3D perception](perception3d/)** — We build on [GLENet](https://github.com/Eaphan/GLENet) to estimate uncertainty in predicted 3D boxes. We previously released this module in our [standalone 3D repository](https://github.com/cjychenjiayi/3D_Bbox_uncertainty). This repository also includes the [KITTI calibration experiments](perception3d/analysis/).
+- **[3D perception](perception3d/)** — We build on [GLENet](https://github.com/Eaphan/GLENet) to estimate uncertainty in predicted 3D boxes. We previously released this module in our [standalone 3D repository](https://github.com/cjychenjiayi/3D_Bbox_uncertainty). We provide [KITTI validation predictions and calibration experiments](perception3d/analysis/) and [detector environments](perception3d/#detector-setup).
 - **[Planning](planning/)** — Watch the four-vehicle comparison in CARLA or run the [Town06 forward simulation demo](planning/forward_sim/).
 - **[CARLA environment](carla_env/)** — Run Town03 and Town06 in closed loop with ROS Bridge, RDA and online perception. The same command records and renders both drives.
 
