@@ -133,7 +133,7 @@ def comparison():
         text(
             canvas,
             (45, 48),
-            "SIGMA     /     Four vehicles, two cloud slots",
+            "SIGMA     /     Four vehicles, two cloud slots, 4 s evaluation window",
             35,
             teal,
             True,

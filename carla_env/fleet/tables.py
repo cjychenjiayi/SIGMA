@@ -11,22 +11,23 @@ measure.calculate(p if mode == "live" else measure.data_root)
 sc = ["Town03", "Town06", "Town04-1", "Town04-2"]
 raw = pd.read_csv(source / "fleet_windows.csv")
 assert len(raw) == 2880 and raw.groupby(["seed", "scene"]).size().eq(32).all()
-sim = raw.groupby(["seed", "scene"])[["h35", "h50", "h100", "h150"]].mean()
+sim = raw.groupby(["seed", "scene"])[["h30", "h40", "h50"]].mean()
 f = pd.read_csv(source / "scores.csv")
 a = (
-    f.query("steps==35")
+    f.query("steps==40")
     .set_index("scene")[["ocp"]]
-    .join(sim.groupby("scene").h35.mean().rename("sigma"))
-
+    .join(sim.groupby("scene").h40.mean().rename("sigma"))
+    .join(f.query("steps==40").set_index("scene").realized.rename("real"))
 )
 if set(a.index) != set(sc[:3]) or not np.isfinite(a.to_numpy()).all():
     raise ValueError("Incomplete forecast for the three paired routes")
-a.loc["Town04-2"] = junction.load_score(source / "junction.json")
+junction_scores = {h: junction.load_score(source / "junction.json", h) for h in (30, 40, 50)}
+a.loc["Town04-2"] = junction_scores[40]
 a = a.loc[sc]
 a.to_csv(p / "VIIa.csv")
 # The fourth route has a single shared drive in the published protocol.
 # A different observation that changes the decision needs its own assisted drive.
-if a.loc["Town04-2"].abs().max() > 1e-10:
+if pd.DataFrame(junction_scores).abs().max().max() > 1e-10:
     raise ValueError("Town04-2 has nonzero gain. Collect its assisted branch before scheduling.")
 d = pd.read_csv(p / "drives.csv").set_index(["scene", "assisted", "trial"])
 assert len(d) == 70
@@ -48,7 +49,7 @@ def rank(v):
     return sorted([k for k in v if v[k] > 0], key=lambda k: -v[k])
 
 
-for n, h in [(2, 35), (2, 50), (2, 100), (2, 150), (1, 50), (1, 100), (1, 150)]:
+for n, h in itertools.product((2, 1), (30, 40, 50)):
     v = f[f.steps == h].set_index("scene")
     O = v.ocp.to_dict()
     for m, seq in [
@@ -90,12 +91,23 @@ r = pd.DataFrame(
 )
 r.to_csv(p / "orders.csv", index=False)
 g = r.groupby(["method", "slots", "window"], sort=False).mean(numeric_only=True)
-b = g.gain.unstack(["slots", "window"])
-b.columns = [f"{s}_{w}" for s, w in b.columns]
-b["one_avg"] = b.iloc[:, -3:].mean(axis=1)
-t = g.xs((2, 3.5), level=["slots", "window"])[metrics].copy()
-t["one_ADE_cm"] = g.xs((1, 5.0), level=["slots", "window"]).ADE_cm
-four = g.xs((2, 3.5), level=["slots", "window"])[["fleet_m", "fleet_s"]].copy()
+blocks = []
+for slots, name in [(2, "two"), (1, "one")]:
+    block = g.gain.xs(slots, level="slots").unstack("window")
+    block.columns = [f"{slots}_{w}" for w in block.columns]
+    block[name + "_avg"] = block.mean(axis=1)
+    blocks.append(block)
+b = pd.concat(blocks, axis=1).reindex(r.method.unique())
+# Vehicle selection sets the branch for the entire drive. These examples
+# distinguish the second slot at 4 s and the sole slot at 5 s.
+two = g.xs((2, 4.0), level=["slots", "window"])
+one = g.xs((1, 5.0), level=["slots", "window"])
+# Keep the full set for direct comparison of either budget on the same metrics.
+columns = metrics + ["fleet_m", "fleet_s"]
+two[columns].join(one[columns].add_prefix("one_")).to_csv(p / "VIII_all.csv")
+common = ["Gap_cm", "fleet_m", "Time_s"]
+t = two[["ADE_cm", *common]].join(one[["MaxCTE_m", *common]].add_prefix("one_"))
+four = g.xs((2, 4.0), level=["slots", "window"])[["fleet_m", "fleet_s"]].copy()
 for key, tbl in [("VIIb", b), ("VIII", t), ("four", four)]:
     print(tbl.round(3).to_string())
     tbl.to_csv(p / (key + ".csv"))

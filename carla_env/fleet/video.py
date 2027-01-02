@@ -71,21 +71,21 @@ try:
         27,
     )
     hold(8)
-    slide(2, "Estimated planning gain    /    3.5 s evaluation window")
+    slide(2, "Planning gain    /    4 s evaluation window")
     a = read("VIIa")
     table(
-        ["Vehicle", "OCP", "SIGMA"],
-        [[s, f"{o:.2f}%", f"{g:.2f}%"] for s, (o, g) in a.iterrows()],
-        [95, 680, 1150],
+        ["Vehicle", "OCP", "SIGMA", "Real"],
+        [[s, f"{v.ocp:.2f}%", f"{v.sigma:.2f}%", f"{v.real:.2f}%"] for s, v in a.iterrows()],
+        [95, 560, 945, 1310],
         175,
         98,
     )
     label(85, 690, "OCP weights possible corrections by semantic confidence.", 31, blue, True)
     label(85, 765, "SIGMA samples obstacle geometry and measures the change in tracking cost.")
-    label(85, 819, "Each estimate averages 30 batches of 32 rollouts at the same observation.")
+    label(85, 819, "Real measures the gain from replanning with ground-truth boxes.")
     hold(7)
     slide(3, "Which vehicle receives the second slot?")
-    orders = pd.read_csv(root / "orders.csv").query("slots==2 and window==3.5")
+    orders = pd.read_csv(root / "orders.csv").query("slots==2 and window==4.0")
     rows = []
     for method in ("OCP", "SIGMA"):
         (pair,) = orders[orders.method == method].selected.unique()
@@ -109,20 +109,20 @@ try:
         writer.send(frame)
         if i == 530:
             Image.frombytes("RGB", size, frame).save(root / "Drive-Light.png")
-    slide(5, "Full-route results    /    Ten paired trials    /    Two slots")
-    t = read("VIII").join(read("four"))
+    slide(5, "Full-route results    /    Two slots, 4 s    /    Ten paired trials")
+    t = read("VIII")
     table(
-        ["Method", "ADE (cm)", "Gap (cm)", "Total length (m)", "Total time (s)"],
+        ["Method", "ADE (cm)", "Gap (cm)", "Fleet distance (m)", "Mean time (s)"],
         [
-            [m, f"{v.ADE_cm:.1f}", f"{v.Gap_cm:.1f}", f"{v.fleet_m:.2f}", f"{v.fleet_s:.2f}"]
+            [m, f"{v.ADE_cm:.1f}", f"{v.Gap_cm:.1f}", f"{v.fleet_m:.2f}", f"{v.Time_s:.2f}"]
             for m, v in t.iterrows()
         ],
         [80, 490, 750, 990, 1290],
         150,
         76,
     )
-    label(70, 769, "ADE and Gap average the three routes affected by assistance.", 28)
-    label(70, 822, "Totals sum all four drives per trial, then average over ten trials.", 28)
+    label(70, 769, "ADE, Gap and mean time cover Town03, Town06 and Town04-1.", 28)
+    label(70, 822, "Fleet distance sums all four routes per trial, averaged over ten trials.", 28)
     im.save(root / "results.png")
     hold(10)
 finally:

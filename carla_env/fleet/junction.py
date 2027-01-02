@@ -1,4 +1,4 @@
-"""Town04-2: score the archived junction detection over the 3.5 s approach."""
+"""Town04-2: score the archived junction detection over each evaluation window."""
 
 from hashlib import sha256
 import itertools
@@ -12,13 +12,13 @@ FOLDER = DATA / "junction"
 SEED = [20261220, 32, 2, 4, 2]
 
 
-def plan(pose, ref, boxes):
+def plan(pose, ref, boxes, steps):
     """Constrained bicycle rollout on the eastbound approach, using the shared steering QP."""
     from qp import QP
     import geometry
 
     speed = 4.5
-    ds = np.full(35, speed * geometry.DT)
+    ds = np.full(steps, speed * geometry.DT)
     x = pose[0] + np.r_[0, np.cumsum(ds)]
     # Only interpolate the outbound road. The same route returns from the south.
     approach = ref[: np.argmax(ref[:, 0]) + 1]
@@ -56,7 +56,7 @@ def plan(pose, ref, boxes):
     return path, geometry.tracking_cost(path, ref, speed)
 
 
-def score():
+def score(steps):
     """Use the same frame, parked cars, QP and seed as the standalone junction check."""
     import geometry
 
@@ -91,7 +91,7 @@ def score():
         return b + margin * np.sign((b - b.mean(0)) @ axes.T) @ axes
 
     def evaluate(boxes):
-        return plan(pose, ref, [*fixed, *boxes])
+        return plan(pose, ref, [*fixed, *boxes], steps)
 
     local = [expand(b, 0.513) for b in obs]
     path, cost = evaluate(local)
@@ -131,7 +131,7 @@ def score():
         batches.append([draw(stream)[0] for stream in streams])
     return dict(
         seed=SEED,
-        steps=35,
+        steps=steps,
         batch_seeds=list(range(2026121701, 2026121731)),
         batch_costs=batches,
         ocp=float(100 * np.dot(weights, 1 - np.array(costs) / cost)),
@@ -158,13 +158,13 @@ def score():
     )
 
 
-def load_score(path):
+def load_score(path, steps):
     """Read the trace and recompute the gains from its recorded costs."""
-    r = json.loads(path.read_text())
+    r = json.loads(path.read_text())[str(steps)]
     samples = np.array(r["batch_costs"])
     costs, weights = np.array(r["branch_costs"]), np.array(r["weights"])
     if (
-        r["steps"] != 35
+        r["steps"] != steps
         or not r["targets"]
         or samples.shape != (30, 32)
         or len(r["sample_costs"]) != 32
@@ -181,21 +181,16 @@ def load_score(path):
     for method, gain in scores.items():
         if not np.isfinite(gain) or not np.isclose(gain, r[method], rtol=0, atol=1e-10):
             raise ValueError(f"Town04-2 {method} gain differs from its cost trace")
+    # The last branch removes every margin. Use the common KITTI local cost.
+    scores["real"] = float(100 * (1 - costs[-1] / r["sigma_baseline"]))
     return scores
 
 
 if __name__ == "__main__":
     import sys
 
-    record = score()
+    records = {steps: score(steps) for steps in (30, 40, 50)}
     path = Path(sys.argv[1]) / "junction.json"
-    path.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
-    print(
-        "Town04-2",
-        record["frame"],
-        record["targets"],
-        "OCP",
-        record["ocp"],
-        "SIGMA",
-        record["sigma"],
-    )
+    path.write_text(json.dumps(records, indent=2, allow_nan=False) + "\n")
+    for steps in records:
+        print("Town04-2", steps, load_score(path, steps), flush=True)

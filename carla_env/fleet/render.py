@@ -16,7 +16,7 @@ camera = data_root / "cameras"
 meta = dict(np.load(camera / "scene.npz"))
 tracks = np.load(data_root / "tracks.npz")
 methods = ["ocp", "sigma"]
-orders = pd.read_csv(root / "orders.csv").query("slots==2 and window==3.5")
+orders = pd.read_csv(root / "orders.csv").query("slots==2 and window==4.0")
 selected = {}
 for m in methods:
     (pair,) = orders[orders.method == m.upper()].selected.unique()

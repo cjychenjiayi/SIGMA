@@ -8,7 +8,7 @@ import geometry, turn, straight, planter
 out = Path(os.environ["FLEET_OUT"])
 data = dict(np.load("data/forecast.npz"))
 scenes = {"Town03": [0, 1], "Town06": [8, 9], "Town04-1": [-1]}
-windows = (35, 50, 100, 150)
+windows = (30, 40, 50)
 
 
 def rollout(s, boxes):
@@ -109,7 +109,7 @@ def simulate(job):
 if __name__ == "__main__":
     base = {}
     with (out / "scores.csv").open("w") as fp:
-        w = csv.writer(fp)
+        w = csv.writer(fp, lineterminator="\n")
         w.writerow(["scene", "steps", "ocp", "realized", "deadline", "near", "earn", "matched_ocp"])
         for s in scenes:
             k = s[:6]
@@ -119,7 +119,7 @@ if __name__ == "__main__":
 
             def semantic(local, path):
                 den = costs(s, path)
-                score = np.zeros(4)
+                score = np.zeros(len(windows))
                 # OCP removes the margin on the hypothesized subset of matched boxes.
                 for bits in itertools.product([0, 1], repeat=len(c)):
                     if not any(bits):
@@ -136,10 +136,10 @@ if __name__ == "__main__":
             for h, g, r, m in zip(windows, score, realized, calibrated):
                 w.writerow([s, h, g, r, *timing, m])
     with mp.Pool(min(12, os.cpu_count() or 1)) as pool, (out / "fleet_windows.csv").open("w") as fp:
-        w = csv.writer(fp)
-        w.writerow(["seed", "scene", "draw", "h35", "h50", "h100", "h150", "error"])
+        w = csv.writer(fp, lineterminator="\n")
+        w.writerow(["seed", "scene", "draw", *(f"h{n}" for n in windows), "error"])
         for seed in range(2026121701, 2026121731):
             for s, j, v, error in pool.map(simulate, hypotheses(seed), chunksize=1):
-                gains = np.zeros(4) if error else 100 * (1 - v / base[s])
+                gains = np.zeros(len(windows)) if error else 100 * (1 - v / base[s])
                 w.writerow([seed, s, j, *gains, error])
             print("Completed batch", seed - 2026121700, flush=True)
