@@ -8,7 +8,7 @@ We evaluate 3, 4 and 5 s windows with each slot budget. Each window starts at th
 
 | Paper | Output | Setting |
 | --- | --- | --- |
-| VII(a) | `VIIa.csv` | At 4 s, compare the OCP and SIGMA estimates with `real`, the gain from replanning with ground-truth boxes. |
+| VII(a) | `VIIa.csv`, `VIIa_paper.csv` | At 4 s, compare the OCP and SIGMA estimates with `real`, the gain from replanning with ground-truth boxes. |
 | VII(b) | `VIIb.csv` | Compare seven policies across the three windows and their equally weighted average for each budget. |
 | VIII | `VIII.csv` | Compare full-route driving with two slots at 4 s and one slot at 5 s. |
 
@@ -35,6 +35,24 @@ The four decision points are aligned for scheduling. Each vehicle has a fixed ob
 2. **Allocate slots.** Rank positive gains for OCP and SIGMA. At 4 s both serve Town03 first. OCP then serves Town04-1 and SIGMA serves Town06. EDF uses time to the nearest inflated obstacle. EARN checks the local path once over 4.5 s at 0.3 s intervals, with a 3 m proximity and 5 m progress requirement. For FIFO, enumerate all 24 arrival orders for ODCT and the six orders for OCP after excluding Town04-2. Serve the first eligible requests up to the slot limit, skipping nonpositive gains for OCP. Local only uses RDA throughout. See `orders.csv` for every allocation.
 3. **Score the allocation.** The window sets the cost interval after the decision point. For each selected route, evaluate 100 × (1 − corrected cost / local cost) with ground-truth boxes and the same KITTI-based local reference. Unserved routes score zero. Average over Town03, Town06 and Town04-1. Both slot budgets use the same 3, 4 and 5 s windows. Each average weights the three windows equally. See `VIIb.csv`. For the separate calibration check, `calibration.csv` compares both estimators with matching margins on nine route–window pairs.
 
+### Reading Table VII(a)
+
+`VIIa_paper.csv` follows the paper's layout and reports gains in percent at 4 s. `VIIa.csv` retains full precision with one scenario per row.
+
+| Scenario | Town03 | Town06 | Town04-1 | Town04-2 |
+| --- | ---: | ---: | ---: | ---: |
+| OCP | 54.94 | 27.41 | 34.55 | 0.00 |
+| SIGMA | 54.61 | 42.15 | 3.73 | 0.00 |
+| Real | 55.08 | 40.46 | 5.19 | 0.00 |
+
+OCP and SIGMA use their own estimates to rank vehicles. **Real** measures the reduction in tracking cost when the obstacle boxes are corrected. From the same vehicle state, compute the local cost with KITTI-based margins and the corrected cost with uninflated ground-truth boxes. Use the same reference trajectory and evaluation interval for both plans.
+
+```text
+Real (%) = 100 × (1 − corrected cost / local cost)
+```
+
+For Table VII(b), use the gain for the selected routes at each window and zero for unserved routes. With two slots at 4 s, OCP selects Town03 and Town04-1 for a mean gain of 20.09%. SIGMA selects Town03 and Town06 for 31.85%. The calculation uses the unrounded values in `scores.csv`.
+
 ### Town04-2 in Table VII(a)
 
 Run `bash carla_env/fleet/run.sh junction` from the repository root. The [trial 02 frame](data/junction/front-12.322729.jpg) and [UnSniffer detection](data/junction/observation.json) capture the approach to the intersection. At 4.5 m/s, the car travels 13.5, 18 and 22.5 m in 3, 4 and 5 s. The sign is about 58 m ahead. Its inflated box leaves the approach clear.
@@ -52,7 +70,11 @@ All seven policies select from the same 70 CARLA drives recorded with ROS and RD
 - Time is elapsed simulation time to the finish line. Length sums consecutive planar displacements.
 - ADE is the mean Euclidean distance at shared timestamps rounded to 0.01 s. Gap averages nearest-segment distance weighted by distance traveled. Each compares with the other nine assisted drives on the same route. Both are in centimetres.
 - In `orders.csv`, MeanCTE and MaxCTE are the time-sample mean and maximum distance to the fixed reference polyline in metres.
-- `VIII.csv` reports Gap, fleet distance and mean travel time together with ADE for two slots and MaxCTE for one slot. Fleet distance sums all four drives in each trial, including Town04-2, then averages these totals over ten trials. Error metrics and mean travel time average over Town03, Town06 and Town04-1 in the same trials. MaxCTE averages the peak distance to the reference path in each drive. `VIII_all.csv` provides all six driving metrics and four-vehicle totals for both budgets. In both files, columns without a prefix use two slots at 4 s and columns with the `one_` prefix use one slot at 5 s. These windows illustrate different choices of the second and sole vehicle, respectively. The window affects selection only. Each metric covers the drive from spawn to finish. For each trial, `four.csv` sums the four vehicles’ distances and individual travel times, then averages the totals across trials.
+- `VIII.csv` reports Gap, fleet distance and mean travel time together with ADE for two slots and MaxCTE for one slot. Fleet distance (FDist, `fleet_m`) sums all four drives in each trial, including Town04-2, then averages these totals over ten trials. Error metrics and mean travel time (MTime, `Time_s`) average over Town03, Town06 and Town04-1 in the same trials. MaxCTE averages the peak distance to the reference path in each drive. `VIII_all.csv` provides all six driving metrics and four-vehicle totals for both budgets. In both files, columns without a prefix use two slots at 4 s and columns with the `one_` prefix use one slot at 5 s. These windows illustrate different choices of the second and sole vehicle, respectively. The window affects selection only. Each metric covers the drive from spawn to finish. For each trial, `four.csv` sums the four vehicles’ distances and individual travel times, then averages the totals across trials.
+
+## Timing of the first Town06 request
+
+Table IX reports the mean of ten timed runs after warm-up. The 32 parallel MPC rollouts took 0.44 s with 12 workers on an Intel Core i7-12700KF. After selection, uploading a 133,819-byte image at 49.1 Mbit/s takes an estimated 0.02 s. SAM and UnSniffer ran concurrently on an RTX 3090 and took 0.83 s together. The estimated upload and computation time was 1.29 s. In ten CARLA trials the vehicle took 3.81 s on average to draw level with the inflated barrier after the request.
 
 ## Collect new drives
 

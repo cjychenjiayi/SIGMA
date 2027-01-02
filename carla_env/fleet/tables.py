@@ -25,6 +25,9 @@ junction_scores = {h: junction.load_score(source / "junction.json", h) for h in 
 a.loc["Town04-2"] = junction_scores[40]
 a = a.loc[sc]
 a.to_csv(p / "VIIa.csv")
+# Keep the full-precision, scene-indexed file for the video and analysis scripts.
+paper = a.T.rename(index={"ocp": "OCP", "sigma": "SIGMA", "real": "Real"})
+paper.to_csv(p / "VIIa_paper.csv", index_label="Scenario", float_format="%.2f")
 # The fourth route has a single shared drive in the published protocol.
 # A different observation that changes the decision needs its own assisted drive.
 if pd.DataFrame(junction_scores).abs().max().max() > 1e-10:
