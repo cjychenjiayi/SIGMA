@@ -76,6 +76,8 @@ All seven policies select from the same 70 CARLA drives recorded with ROS and RD
 
 Table IX reports the mean of ten timed runs after warm-up. The 32 parallel MPC rollouts took 0.44 s with 12 workers on an Intel Core i7-12700KF. After selection, uploading a 133,819-byte image at 49.1 Mbit/s takes an estimated 0.02 s. SAM and UnSniffer ran concurrently on an RTX 3090 and took 0.83 s together. The estimated upload and computation time was 1.29 s. In ten CARLA trials the vehicle took 3.81 s on average to draw level with the inflated barrier after the request.
 
+For a live drive the detector and SAM run in sequence on the same host. The controller logs the age of the accepted guidance in simulation time. For Town04-1, subtract the camera `stamp` in `assisted/reply.json` from the update time in `assisted/summary.json`. The controller requires an age below 2.5 s and a position before y = 53 m. The service assignment is fixed before this drive. For Town04-2, `junction.json` records zero planning gain across the three windows, so the vehicle continues locally.
+
 ## Collect new drives
 
 Follow the [single-vehicle setup](../README.md) first, including Docker, the ROS bridge, RDA, the GPU environment and checkpoints. Activate the CPU environment, install the fleet requirements above and check that `patch` and `flock` are on your PATH. Run from the repository root with a new output directory. The live mode keeps the allocation inputs fixed while collecting new local and assisted branches.

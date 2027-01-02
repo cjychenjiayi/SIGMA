@@ -42,9 +42,10 @@ def lanes(im, mask, turn):
         if max(l, s) < 1.6 * min(l, s):
             continue
         hits = cv2.HoughLinesP(segment, 1, np.pi / 180, threshold=9, minLineLength=12, maxLineGap=6)
-        if hits is None:
+        if hits is None or hits.size == 0:
             continue
-        p, q, u, v = max(hits[:, 0, :], key=lambda z: np.linalg.norm(z[:2] - z[2:]))
+        # OpenCV returns either (N, 1, 4) or (N, 4) line segments.
+        p, q, u, v = max(hits.reshape(-1, 4), key=lambda z: np.linalg.norm(z[:2] - z[2:]))
         slope = (v - q) / (u - p + 0.0001)
         if turn:
             if not (-0.45 < slope < -0.08 and abs(u - p) > 34):

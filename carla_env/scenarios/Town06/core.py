@@ -225,7 +225,7 @@ class rda_core:
             self.time = current_time - self.start_time
 
     def control(self):
-        """Run the local control loop at 10 Hz without waiting for inference."""
+        """Use a 20 Hz ROS rate without waiting for inference."""
         rate = rospy.Rate(20)
         while not rospy.is_shutdown():
             try:

@@ -30,12 +30,12 @@ After setup, run `bash run.sh both` from this directory. Use `bash run.sh 03` or
 
 ### Follow a switch
 
-Local RDA control continues at 10 Hz while the host estimates gain. The planner compares the local path with 32 sampled alternatives. Each town checks the response again when it arrives.
+Local RDA control continues while the host estimates gain. The planner compares the local path with 32 sampled alternatives. Each town checks the response again when it arrives.
 
 - **Town03** — [vision.py](scenarios/Town03/vision.py) matches the doghouse and truck. [intersection.py](planning/intersection.py) evaluates the turn. [core.py](scenarios/Town03/core.py) accepts a fresh turn response while the vehicle is still approaching the junction.
 - **Town06** — [vision.py](scenarios/Town06/vision.py) matches the obstacle group. [highway.py](planning/highway.py) scores the bypasses. [bridge.py](scenarios/Town06/bridge.py) checks the request ID, geometry and remaining time before updating the reference.
 
-To change controller parameters, edit the corresponding town's `config.yaml`. The RDA sample time sets the prediction step. The ROS control loop publishes commands every 0.1 s.
+To change controller parameters, edit the corresponding town's `config.yaml`. The RDA sample time sets the prediction step. The ROS control loop is configured for 20 Hz in Town06 and 10 Hz in Town03 and Town04. CARLA advances by 0.1 s per simulation tick.
 
 After setup, choose the experiment below. Run these commands inside `carla_env` with the CPU environment active.
 
@@ -103,6 +103,8 @@ bash run.sh both
 Each run saves logs and video under a timestamped directory in `../results`. Set `OUTPUT_DIR` to choose a new absolute path. The script prints the path to `SIGMA-Decision.mp4`, which shows Town06 followed by Town03. Control runs alongside inference. The video follows the simulation clock (0.1 s per tick) and uses service timestamps for inference progress.
 
 ## 4. Check the run
+
+The controller measures the age of an update from the camera timestamp to application in CARLA simulation time. In Town03, read `age` for events with `active=true` in `tmp/actions.jsonl`. In Town06, read `age` and `lead` for `apply` events in `online/controller.jsonl`. The age limit is 2.5 s. Town06 also checks for at least 3.5 s of remaining approach time. The [fleet timing notes](fleet/#timing-of-the-first-town06-request) describe the separate upload and computation benchmark.
 
 - Town03 uses a mapped turn with a doghouse and a moving Cybertruck. Check tmp/actions.jsonl for active updates. The finish check requires a near stop past x = −67 m near the outgoing lane.
 - Town06 uses two obstacle groups. Check online/controller.jsonl for apply events. The route checkpoint is x = 220 m. A late response can be rejected even when the estimated gain is positive.

@@ -1,6 +1,6 @@
 # Town06 forward simulation demo
 
-At the Town06 decision point, the local planner leaves extra space around a barrier and a traffic cone. How much could the vehicle improve its path if cloud perception resolved their geometry? This example reproduces the Town06 entry for SIGMA in Table VII(a) of the revised manuscript.
+At the Town06 decision point, the local planner leaves extra space around a barrier and a traffic cone. How much could the vehicle improve its path if cloud perception resolved their geometry? This standalone example illustrates the calculation over 3.5 s. To reproduce Table VII(a) at 4 s, use the [four-vehicle experiment](../../carla_env/fleet/).
 
 ## Run
 
