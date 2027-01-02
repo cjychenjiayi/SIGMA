@@ -72,7 +72,14 @@ python vis_pic_uncertain.py --cfg_file cfgs/kitti_models/GLENet_VR_gaussian.yaml
 
 ## Training
 
-The [Gaussian head](pcdet/models/roi_heads/voxelrcnn_gaussian_iou_head.py) predicts log variance for seven encoded box residuals, including yaw. The [training configuration](tools/cfgs/kitti_models/GLENet_VR_gaussian.yaml) uses inverse-variance-weighted Smooth L1 and corner regularization.
+The [Gaussian head](pcdet/models/roi_heads/voxelrcnn_gaussian_iou_head.py) predicts a log variance for each of seven encoded box parameters, including yaw. For a foreground proposal $q$, let $\delta_{q,d}$ be the prediction error in encoded coordinates and $s_{q,d}$ the predicted log variance clipped to $[-5,5]$. The [KITTI configuration](tools/cfgs/kitti_models/GLENet_VR_gaussian.yaml) uses the following regression loss.
+
+$$
+\mathcal{L}_{\mathrm{reg},q} =
+\sum_{d=1}^{7}\left[e^{-s_{q,d}}\operatorname{SmoothL1}(\delta_{q,d}) + \tfrac{1}{2}s_{q,d}\right] + \mathcal{L}_{\mathrm{corner},q}.
+$$
+
+[Smooth L1](pcdet/utils/loss_utils.py) switches from quadratic to linear at an absolute error of $1/9$. The corner term compares the decoded box with the ground truth. Training averages this loss over foreground proposals.
 
 ```sh
 cd tools
