@@ -39,7 +39,7 @@ python setup.py build_ext --inplace
 
 We checked the released weights on eight KITTI validation frames and verified one training batch through backpropagation with the public configuration. The training recipe describes this check. The original two-GPU run used a total batch size of four for 80 epochs.
 
-Download the [KITTI object detection data](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d). The object directory should contain `training/` and `testing/` with calibration, left camera images and Velodyne scans, plus `training/label_2/`. The training configuration uses [road planes](https://drive.google.com/file/d/1d5mq0RXRnvHPVeKx6Q612z0YRO1t2wAp/view?usp=sharing) under `training/planes/`. Extract the archive so that `training/planes/000000.txt` exists before training. Inference does not require these files.
+Download the [KITTI object detection data](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d). The object directory should contain `training/` and `testing/` with calibration, left camera images and Velodyne scans, plus `training/label_2/`. Training also requires [road planes](https://drive.google.com/file/d/1d5mq0RXRnvHPVeKx6Q612z0YRO1t2wAp/view?usp=sharing) under `training/planes/`. Extract the archive so that `training/planes/000000.txt` exists before training.
 
 ```sh
 bash tools/scripts/setup_kitti_symlinks.sh /path/to/KITTI/object

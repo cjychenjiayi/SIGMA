@@ -4,14 +4,14 @@ We train [UnSniffer](https://github.com/Went-Liang/UnSniffer) on [PASCAL VOC](ht
 
 ## ODCT on COCO-Mix
 
-Run `python odct.py` with NumPy. The file matched.npz contains image IDs, confidence scores, known/unknown targets and the original test flags (predicted category 81). Validation and test images are disjoint. Both splits draw from the same pool of unknown categories. The CARLA experiment uses different unknown categories for validation and test. We fit a threshold on validation boxes to maximize G, the sum of OOD recall and ID retention. The fitted threshold is 0.7192.
+Run `python odct.py` with NumPy. The file `matched.npz` stores image IDs, confidence scores, known/unknown targets and the original test flags (category 81). COCO-Mix splits by image and shares unknown categories across splits. CARLA also splits the unknown categories. We select the threshold that maximizes G, the sum of OOD recall and ID retention, on validation boxes. This gives 0.7192.
 
 | Rule | OOD recall | ID retention | G | Balanced accuracy |
 | --- | ---: | ---: | ---: | ---: |
 | Original UnSniffer | 71.43% | 69.18% | 1.4061 | 70.31% |
 | ODCT | 82.31% | 67.51% | 1.4982 | 74.91% |
 
-ODCT flags 363 of 441 matched unknown objects and retains 644 of 954 matched known objects. These metrics describe semantic screening conditional on box matching. They exclude missed detections.
+Among matched detections, ODCT flags 363 of 441 unknown objects and retains 644 of 954 known objects.
 
 ## Train and evaluate
 

@@ -7,7 +7,7 @@ python -m pip install numpy scipy scikit-learn
 python analyze.py --json results.json
 ```
 
-The included `matches.npz` contains scalar statistics extracted from the epoch-80 KITTI validation predictions. The analysis reads no model weights or images. The command recomputes the results below.
+The script computes the following results from `matches.npz`, which contains statistics from the epoch-80 KITTI validation predictions.
 
 ## Uncertainty versus localization error
 
@@ -33,7 +33,7 @@ The calibration changes the margin around each prediction. Box centers, sizes an
 
 Here `padding` is the extra distance per side in the predicted box's own axes. The fit uses 9,746 matches with frame ID modulo five different from zero. Compute the 90th percentile in each 5 m bin, pool ranges from 55 m onward and apply nondecreasing isotonic regression weighted by bin count. Interpolate linearly between bin centers and hold the end values outside them. The JSON keys `centers_m` and `q90_m` under `range_fit` define the resulting curve.
 
-The holdout covers 2,315 of 2,568 matches (90.15%) overall. Coverage varies by distance. Below 5 m the fitted margin is about 0.256 m at the first bin center, compared with the raw 0.449 m quantile. The holdout covers 31 of 41 such cars. The five-fold diagnostic evaluates each car once and covers 160 of 232 below 5 m. These checks reuse KITTI validation frames and do not establish performance in a new driving domain.
+On the KITTI holdout, the fitted margins cover 2,315 of 2,568 matches (90.15%). Below 5 m, the first bin’s fitted margin is 0.256 m and its raw quantile is 0.449 m. Coverage in this bin is 31 of 41 on the holdout and 160 of 232 across five folds.
 
 ## Validation predictions
 

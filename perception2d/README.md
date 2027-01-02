@@ -15,17 +15,17 @@ Tested with Python 3.8, PyTorch 2.3.0 (CUDA 12.1), torchvision 0.18.0 and Detect
 
 ## Edge and cloud models
 
-The [checkpoint archive](https://github.com/cjychenjiayi/SIGMA/releases/download/v1.0.0/SIGMA-weights.zip) includes the edge model and an extended cloud model with broader category coverage.
+The archive includes an edge detector and an extended cloud detector with broader category coverage.
 
-The edge checkpoint has 39 foreground labels, covering 38 known categories and one shared `unknown_carla` label. ODCT uses the highest confidence among the 38 known categories. A familiar category can still trigger ODCT when confidence is low. For example, compare the planter in Town04-1 in the [edge output](predictions/edge/Town04-1.jpg) and the [cloud output](predictions/cloud/Town04-1.jpg).
+The edge model has 39 foreground labels, including 38 known categories and a shared `unknown_carla` label. Compare the planter in Town04-1 in the [edge](predictions/edge/Town04-1.jpg) and [cloud](predictions/cloud/Town04-1.jpg) outputs.
 
-The [model registry](models.json) lists the labels in checkpoint order. The [collection and preprocessing scripts](carla/) are included separately from the CARLA training images.
+The [model registry](models.json) lists the labels in checkpoint order. See the [CARLA scripts](carla/) to collect and preprocess images.
 
 ![Town06 edge output](predictions/edge/Town06.jpg)
 
-Each run writes overlays and `detections.json`. The edge model computes `known_msp` after applying softmax over all logits. ODCT flags values below 0.8 by default. The objectness score `objectness_goc` and the display filter are separate. The COCO threshold is fitted independently.
+Each run saves overlays and `detections.json`. ODCT flags a detection when the highest softmax probability among the 38 known categories (`known_msp`) falls below 0.8.
 
-The [cloud overlays](predictions/cloud/) show only named detections with a score of at least 0.5. In Town03, all named detections fall below this threshold. In Town04-2, all candidates are unknown. The JSON retains both the scores and the display flags.
+The [cloud overlays](predictions/cloud/) display named detections with scores of at least 0.5. The JSON file records each candidate’s score and display flag.
 
 ## References and license
 

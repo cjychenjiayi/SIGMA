@@ -46,7 +46,7 @@ After setup, choose the experiment below. Run these commands inside `carla_env` 
 | Four vehicles · archived | `bash fleet/run.sh all` | Recomputed gains, tables and videos from stored observations and tracks |
 | Four vehicles · live | `FLEET_OUT="$HOME/sigma-fleet-live" bash fleet/run.sh live` | New ROS + RDA drives and tables with fixed scheduling inputs |
 
-For either fleet command, install `python -m pip install -r fleet/requirements.txt` in the CPU environment. See [fleet setup and recovery](fleet/README.md#collect-new-drives-separately) before a live run.
+For either fleet command, install `python -m pip install -r fleet/requirements.txt` in the CPU environment. See [fleet setup and recovery](fleet/README.md#collect-new-drives) before a live run.
 
 ## 1. Build the bridge and RDA images
 
@@ -100,17 +100,17 @@ export SAM_CHECKPOINT="$DEPS/sam_vit_h.pth"
 bash run.sh both
 ```
 
-Each invocation creates a timestamped directory under ../results. Override OUTPUT_DIR with a new absolute path. The script prints the final path to SIGMA-Decision.mp4. Both maps run in sequence. The video shows Town06 first. Each simulator tick advances 0.1 simulated seconds. Local control does not wait for inference. Video time follows simulation time. The inference progress display uses service timestamps.
+Each run saves logs and video under a timestamped directory in `../results`. Set `OUTPUT_DIR` to choose a new absolute path. The script prints the path to `SIGMA-Decision.mp4`, which shows Town06 followed by Town03. Control runs alongside inference. The video follows the simulation clock (0.1 s per tick) and uses service timestamps for inference progress.
 
 ## 4. Check the run
 
 - Town03 uses a mapped turn with a doghouse and a moving Cybertruck. Check tmp/actions.jsonl for active updates. The finish check requires a near stop past x = −67 m near the outgoing lane.
 - Town06 uses two obstacle groups. Check online/controller.jsonl for apply events. The route checkpoint is x = 220 m. A late response can be rejected even when the estimated gain is positive.
-- Each summary.json lists the observed final position, accepted sequences and recorded collision messages. An empty update list means the renderer has no accepted decision to show. Inspect logs/control, logs/vision, logs/epg and logs/cloud before rerunning.
-- planning/turn.npz holds the turn reference, recorded motion template and vehicle geometry. planning/errors.npy contains 2,568 KITTI residuals. Each row stores range, x/y and length/width errors in metres, and yaw error in radians. These are fixed inputs. The detections, segmentation, sampled plans and controller responses are recomputed during the drive. Cameras and obstacle geometry are associated using simulator projections.
+- Check `summary.json` for the final position, accepted updates and collision messages. If the update list is empty, inspect `logs/control`, `logs/vision`, `logs/epg` and `logs/cloud`.
+- planning/turn.npz holds the turn reference, recorded motion template and vehicle geometry. planning/errors.npy contains 2,568 KITTI residuals. Each row stores range, x/y and length/width errors in metres, and yaw error in radians. Each drive runs detection, segmentation, planning and control online. Cameras and obstacle geometry are associated using simulator projections.
 - The two scenarios share a solver. Town03 retains the original location-dependent lower speed bound. Town06 keeps the current path index on a lane change and uses a 0.5 m/s lower bound.
 
-On a slow disk, set `export SIGMA_WARMUP_SECONDS=600` before launch. The default startup timeout is 360 seconds. Driving starts after the models are ready. The timeout does not change scheduling deadlines or simulation time.
+The models have 360 seconds to load before driving starts. On slower disks, set `export SIGMA_WARMUP_SECONDS=600` before launch.
 
 ## RDA sources
 
