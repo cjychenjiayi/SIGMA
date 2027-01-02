@@ -1,6 +1,7 @@
 """Apply each policy to the same paired CARLA records."""
 
 import measure, sys
+import junction
 import itertools, pandas as pd, numpy as np
 
 p = measure.root
@@ -16,10 +17,17 @@ a = (
     f.query("steps==35")
     .set_index("scene")[["ocp"]]
     .join(sim.groupby("scene").h35.mean().rename("sigma"))
-    .reindex(sc)
-    .fillna(0)
+
 )
+if set(a.index) != set(sc[:3]) or not np.isfinite(a.to_numpy()).all():
+    raise ValueError("Incomplete forecast for the three paired routes")
+a.loc["Town04-2"] = junction.load_score(source / "junction.json")
+a = a.loc[sc]
 a.to_csv(p / "VIIa.csv")
+# The fourth route has a single shared drive in the published protocol.
+# A different observation that changes the decision needs its own assisted drive.
+if a.loc["Town04-2"].abs().max() > 1e-10:
+    raise ValueError("Town04-2 has nonzero gain. Collect its assisted branch before scheduling.")
 d = pd.read_csv(p / "drives.csv").set_index(["scene", "assisted", "trial"])
 assert len(d) == 70
 # Keep all paired drives. Each policy uses the same ten records per branch.

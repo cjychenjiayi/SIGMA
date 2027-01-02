@@ -16,8 +16,13 @@ def check(directory, town, assisted):
         collisions = scene / "tmp/movie/collisions.jsonl"
         if summary["collisions"] or collisions.read_text().strip():
             return "collision"
-        if bool(summary["updates"]) != assisted:
-            return "unexpected service state"
+        # Service assignment is fixed before the drive. Zero accepted updates
+        # are an outcome of an assigned drive, not a reason to repeat it.
+        updates = summary["updates"]
+        if not isinstance(updates, list):
+            return "invalid update log"
+        if updates and not assisted:
+            return "service applied on a local drive"
         if not (scene / "tmp/movie/pose.jsonl").stat().st_size:
             return "missing odometry"
     except (OSError, KeyError, ValueError, TypeError):

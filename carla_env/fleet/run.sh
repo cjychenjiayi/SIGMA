@@ -19,7 +19,7 @@ if [[ $mode == live || $mode == resume || $mode == prepare ]]; then
     out="$FLEET_OUT/runs"
     work="$out/src"
     # Do not silently reuse a staged controller after editing the source or layouts.
-    fingerprint=$(find ../planning ../ros ../perception ../scenarios ../run.sh live data/*.json data/forecast.npz forecast.py measure.py tables.py run.sh -type f \
+    fingerprint=$(find ../planning ../ros ../perception ../scenarios ../run.sh live data/*.json data/forecast.npz forecast.py junction.py data/junction/* measure.py tables.py run.sh -type f \
         ! -name '*.pyc' ! -name '*.so' -print0 | sort -z | xargs -0 sha256sum | sha256sum)
     if [[ -e $work ]] && { [[ $(cat "$work/source.sha256" 2>/dev/null || true) != "$fingerprint" ]] ||
         ! (cd "$work" && sha256sum --quiet -c runtime.sha256); }; then
@@ -33,12 +33,14 @@ fi
 case "$mode" in
     video) python tables.py video; exec python video.py ;;
     tables) exec python tables.py tables ;;
-    forecast|all|live|resume)
+    junction|forecast|all|live|resume)
         plan="$FLEET_OUT/solver/env/planning"
         mkdir -p "$plan" "$FLEET_OUT/solver/assets"
         cp ../planning/{geometry.py,turn.py,straight.py,qp.py,turn.npz,errors.npy,gap.cpp} live/planter.py "$plan/"
         cp data/forecast.npz "$FLEET_OUT/solver/assets/"
         g++ -O3 -shared -fPIC "$plan/gap.cpp" -o "$plan/gap.so"
+        PYTHONPATH="$plan" python junction.py "$FLEET_OUT"
+        if [[ $mode == junction ]]; then exit 0; fi
         PYTHONPATH="$plan" python forecast.py
         if [[ $mode != live && $mode != resume ]]; then
             python tables.py "$mode"
@@ -46,7 +48,7 @@ case "$mode" in
             exit 0
         fi ;;
     prepare) ;;
-    *) echo "Usage: bash run.sh [tables|video|forecast|all|prepare|live|resume]" >&2; exit 2 ;;
+    *) echo "Usage: bash run.sh [tables|video|junction|forecast|all|prepare|live|resume]" >&2; exit 2 ;;
 esac
 mkdir -p "$out"
 if [[ ! -e $work ]]; then
